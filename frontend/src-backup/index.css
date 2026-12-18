@@ -1,0 +1,39 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Great+Vibes&family=Rye&display=swap');
+
+:root {
+  font-family: Georgia, 'Times New Roman', serif;
+
+  color: #f5e6c8;
+  background: #080405;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  --gold: #d4a84e;
+  --ivory: #fff0c8;
+  --oxblood: #650d19;
+  --black: #080405;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--black);
+}

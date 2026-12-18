@@ -1,0 +1,513 @@
+/* =========================
+   THE STAGE
+========================= */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+
+  min-height: 100svh;
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  padding: 50px 30px;
+  overflow: hidden;
+
+  --mouse-x: 50%;
+  --mouse-y: 40%;
+}
+
+
+/* =========================
+   INTERACTIVE LIGHTING
+========================= */
+
+.spotlight {
+  position: absolute;
+  inset: 0;
+
+  background: radial-gradient(
+    circle 350px at var(--mouse-x) var(--mouse-y),
+    rgba(255, 190, 70, 0.15),
+    transparent 100%
+  );
+
+  pointer-events: none;
+  z-index: -1;
+}
+
+
+/* =========================
+   CENTER STAGE
+========================= */
+
+.hero-content {
+  width: min(100%, 1100px);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  text-align: center;
+}
+
+
+/* =========================
+   THE CROWNED U
+========================= */
+
+.hero-logo {
+  display: block;
+
+  width: clamp(180px, 28vw, 380px);
+  height: auto;
+
+  filter: drop-shadow(
+    0 0 30px rgba(255, 170, 30, 0.35)
+  );
+
+  animation: logo-entrance 1.5s ease-out both;
+
+  transition:
+    transform 0.5s ease,
+    filter 0.5s ease;
+}
+
+.hero-logo:hover {
+  transform: scale(1.04) rotate(-2deg);
+
+  filter: drop-shadow(
+    0 0 45px rgba(255, 170, 30, 0.65)
+  );
+}
+
+@keyframes logo-entrance {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+
+/* =========================
+   UNDERSTUDY WORDMARK
+========================= */
+
+.hero-title {
+  margin: 0 0 30px;
+
+  font-size: clamp(2.5rem, 9vw, 9rem);
+  font-weight: 900;
+  line-height: 1.1;
+
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+
+  color: #f5d58a;
+
+  text-shadow:
+    1px 1px 0 #ad7426,
+    2px 2px 0 #915019,
+    3px 3px 0 #650d19,
+    4px 4px 0 #650d19,
+    5px 5px 0 #380008,
+    6px 6px 0 #380008,
+    0 10px 20px #000;
+
+  animation: title-entrance 1.5s ease-out both;
+}
+
+@keyframes title-entrance {
+  from {
+    opacity: 0;
+    letter-spacing: 0.08em;
+  }
+
+  to {
+    opacity: 1;
+    letter-spacing: 0.025em;
+  }
+}
+
+
+/* =========================
+   THE MARQUEE
+========================= */
+
+.marquee {
+  width: min(90%, 850px);
+
+  padding: 12px 18px;
+
+  background: linear-gradient(
+    180deg,
+    #e6b956,
+    #754009,
+    #d4a84e
+  );
+
+  border: 3px solid #f5cf79;
+  border-radius: 18px;
+
+  box-shadow:
+    0 0 15px #d49b3544,
+    0 0 40px #ff880022,
+    0 12px 30px #000a;
+}
+
+.marquee-display {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 10px;
+
+  margin: 10px 0;
+  padding: 15px;
+
+  background: repeating-linear-gradient(
+    0deg,
+    #f8e5b5 0px,
+    #f8e5b5 25px,
+    #d8bd86 26px
+  );
+
+  color: #420811;
+
+  border: 3px solid #6e390d;
+
+  box-shadow: inset 0 0 25px #a56c4655;
+}
+
+.marquee-display p {
+  margin: 0;
+
+  font-size: clamp(1rem, 3.2vw, 2.8rem);
+  font-weight: bold;
+
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+
+.marquee-display span {
+  font-size: clamp(1rem, 3vw, 2rem);
+}
+
+
+/* =========================
+   INCANDESCENT BULBS
+========================= */
+
+.bulb-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.bulb {
+  width: clamp(5px, 1.1vw, 13px);
+  aspect-ratio: 1;
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #5a3916;
+  border: 1px solid #c89238;
+
+  animation: illuminate 0.4s ease-out forwards;
+  animation-delay: var(--delay);
+}
+
+@keyframes illuminate {
+  to {
+    background: #fff7c2;
+
+    box-shadow:
+      0 0 5px #fff,
+      0 0 10px #ffcc55,
+      0 0 18px #ff9900;
+  }
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+  .hero {
+    padding: 30px 15px;
+  }
+
+  .hero-logo {
+    width: 220px;
+  }
+
+  .hero-title {
+    margin-bottom: 20px;
+  }
+
+  .marquee {
+    width: 100%;
+    padding: 8px;
+  }
+
+  .marquee-display {
+    padding: 12px 5px;
+  }
+
+  .marquee-display p {
+    letter-spacing: 0.08em;
+  }
+
+  .bulb-row {
+    gap: 2px;
+  }
+}
+
+
+/* =========================
+   ACCESSIBILITY
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .bulb {
+    background: #fff7c2;
+    box-shadow: 0 0 10px #ffcc55;
+  }
+
+  .spotlight {
+    display: none;
+  }
+}
+
+.hero-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-weight: 900;
+  font-size: clamp(2rem, 8vw, 8rem);
+  letter-spacing: 0.02em;
+}
+
+.marquee-display p {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(1.8rem, 5vw, 4rem);
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+/* =========================
+   THEATRICAL NAVIGATION
+========================= */
+
+.navbar {
+  position: absolute;
+  top: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+
+  z-index: 100;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: clamp(8px, 1.5vw, 25px);
+
+  width: max-content;
+  max-width: 85%;
+
+  padding: 12px 30px;
+
+  background: linear-gradient(
+    180deg,
+    #24070bee,
+    #080405ee
+  );
+
+  border: 3px double #d4a84e;
+  border-radius: 50px;
+
+  box-shadow:
+    0 0 15px #d4a84e33,
+    inset 0 0 15px #000;
+}
+
+
+/* =========================
+   NAVIGATION LINKS
+========================= */
+
+.nav-link {
+  position: relative;
+
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(1.3rem, 2.3vw, 2.4rem);
+
+  color: #e8c879;
+  text-decoration: none;
+  white-space: nowrap;
+
+  padding: 5px 12px;
+
+  border: 1px solid transparent;
+  border-radius: 8px;
+
+  transition:
+    color 0.3s,
+    text-shadow 0.3s,
+    background 0.3s,
+    box-shadow 0.3s,
+    transform 0.3s;
+}
+
+.nav-link:hover {
+  color: #fff4cf;
+
+  text-shadow:
+    0 0 8px #ffcc66,
+    0 0 18px #ff9900;
+
+  transform: translateY(-2px);
+}
+
+
+/* =========================
+   ACTIVE PAGE
+========================= */
+
+.nav-link.active {
+  color: #fff3d2;
+
+  background: radial-gradient(
+    ellipse,
+    #a51b29,
+    #45050d
+  );
+
+  border-color: #ffd477;
+
+  box-shadow:
+    0 0 5px #ffcc66,
+    0 0 15px #ff880066,
+    inset 0 0 10px #ff990033;
+
+  text-shadow:
+    0 0 5px #fff,
+    0 0 12px #ffcc66;
+}
+
+.nav-link:focus-visible {
+  outline: 2px solid #fff3d2;
+  outline-offset: 5px;
+}
+
+
+/* =========================
+   GOLD STAR SEPARATORS
+========================= */
+
+.nav-star {
+  color: #e5b94e;
+
+  font-size: 0.8rem;
+
+  text-shadow:
+    0 0 5px #ffcc66,
+    0 0 10px #ff9900;
+}
+
+
+/* =========================
+   HERO SPACING
+========================= */
+
+.hero {
+  padding-top: 130px;
+}
+
+
+/* =========================
+   TEMPORARY PAGES
+========================= */
+
+.placeholder-page {
+  min-height: 100svh;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  padding: 160px 20px 40px;
+
+  text-align: center;
+
+  background: radial-gradient(
+    ellipse at center,
+    #420b16,
+    #080405 75%
+  );
+}
+
+.placeholder-page h1 {
+  font-family: 'Cinzel Decorative', serif;
+  color: #e8c879;
+  font-size: clamp(2rem, 6vw, 5rem);
+}
+
+.placeholder-page p {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2rem;
+}
+
+
+/* =========================
+   MOBILE NAVIGATION
+========================= */
+
+@media (max-width: 768px) {
+  .navbar {
+    top: 20px;
+    width: 90%;
+    max-width: none;
+
+    flex-wrap: wrap;
+    gap: 5px;
+
+    padding: 10px;
+    border-radius: 15px;
+  }
+
+  .nav-link {
+    font-size: 1.5rem;
+    padding: 5px 8px;
+  }
+
+  .nav-star {
+    display: none;
+  }
+
+  .hero {
+    padding-top: 150px;
+  }
+}
+

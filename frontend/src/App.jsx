@@ -1,0 +1,91 @@
+import React, { useState, useEffect } from 'react'
+import Navbar from './components/Navbar.jsx'
+import Marquee from './components/Marquee.jsx'
+import logo from './assets/images/logo.png'
+import background from './assets/images/hero-background.png'
+import './App.css'
+
+const pages = {
+  home: 'Home',
+  features: 'Features',
+  gallery: 'Gallery',
+  download: 'Download',
+  docs: 'Documentation',
+  about: 'About'
+}
+
+function getCurrentPage() {
+  const page = window.location.hash.slice(1)
+
+  return Object.hasOwn(pages, page) ? page : 'home'
+}
+
+export default function App() {
+  const [activePage, setActivePage] = useState(getCurrentPage)
+
+  useEffect(() => {
+    function handleNavigation() {
+      setActivePage(getCurrentPage())
+    }
+
+    window.addEventListener('hashchange', handleNavigation)
+
+    return () => {
+      window.removeEventListener('hashchange', handleNavigation)
+    }
+  }, [])
+
+  function moveSpotlight(event) {
+    const stage = event.currentTarget
+    const bounds = stage.getBoundingClientRect()
+
+    stage.style.setProperty(
+      '--light-x',
+      `${event.clientX - bounds.left}px`
+    )
+
+    stage.style.setProperty(
+      '--light-y',
+      `${event.clientY - bounds.top}px`
+    )
+  }
+
+  return (
+    <div
+      className="stage"
+      style={{ backgroundImage: `url(${background})` }}
+      onPointerMove={moveSpotlight}
+    >
+      <div className="spotlight" aria-hidden="true" />
+
+    
+
+      {activePage === 'home' ? (
+        <main className="stage-content">
+
+          <img
+            className="logo"
+            src={logo}
+            alt="Crowned letter U"
+          />
+
+          <h1>Understudy</h1>
+
+          <Marquee text="Technically Art." />
+
+        </main>
+      ) : (
+        <main className="stage-content inner-page">
+
+          <h1>{pages[activePage]}</h1>
+
+          <p>Coming soon.</p>
+
+        </main>
+      )}
+
+      <Navbar activePage={activePage} />
+      
+    </div>
+  )
+}
