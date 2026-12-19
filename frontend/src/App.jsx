@@ -1,3 +1,4 @@
+import Download from './pages/Download.jsx'
 import React, { useState, useEffect } from 'react'
 import Navbar from './components/Navbar.jsx'
 import Marquee from './components/Marquee.jsx'
@@ -74,8 +75,10 @@ export default function App() {
           <Marquee text="Technically Art." />
 
         </main>
-      ) : (
-        <main className="stage-content inner-page">
+      ) : activePage === 'download' ? (
+  <Download />
+) : (
+  <main className="stage-content inner-page">
 
           <h1>{pages[activePage]}</h1>
 

@@ -1,0 +1,277 @@
+/* =========================
+   THE BOX OFFICE
+========================= */
+
+.box-office {
+  max-width: 850px;
+  padding: 12px 0;
+  animation: enter 0.8s ease-out both;
+}
+
+.box-office-ornament {
+  color: #d4a84e;
+  font-size: clamp(0.8rem, 3vw, 1.3rem);
+  letter-spacing: 4px;
+  text-shadow: 0 0 12px #ffb34766;
+}
+
+.stage .box-office h1 {
+  font-size: clamp(1.6rem, 5vw, 4rem);
+  margin: 14px 0 0;
+}
+
+.box-office-subtitle {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: #e6c17d;
+  margin: 8px 0 32px;
+}
+
+/* THE ADMISSION TICKET */
+
+.admission-ticket {
+  --paper: #ead4a2;
+  --ink: #652332;
+
+  display: flex;
+  width: min(100%, 650px);
+  min-height: 280px;
+  color: var(--ink);
+  filter: drop-shadow(0 15px 20px #000a);
+
+  transition: transform 0.45s ease;
+}
+
+.admission-ticket:hover {
+  transform: translateY(-6px) rotate(-1deg);
+}
+
+.ticket-body,
+.ticket-stub {
+  position: relative;
+
+  background:
+    repeating-linear-gradient(
+      0deg,
+      #78532306 0px,
+      #78532306 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    radial-gradient(
+      ellipse at center,
+      #f9e8c1,
+      #d6b77c
+    );
+}
+
+.ticket-body {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 18px;
+  border: 2px solid #ad8849;
+  border-right: none;
+
+  mask-image: radial-gradient(
+    circle at left center,
+    transparent 15px,
+    black 16px
+  );
+}
+
+.ticket-frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 100%;
+  padding: 24px 10px;
+  border: 4px double var(--ink);
+}
+
+.ticket-frame::before,
+.ticket-frame::after {
+  position: absolute;
+  color: var(--ink);
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.ticket-frame::before {
+  content: '❦';
+  top: 6px;
+  left: 6px;
+}
+
+.ticket-frame::after {
+  content: '❦';
+  bottom: 6px;
+  right: 6px;
+  transform: rotate(180deg);
+}
+
+.ticket-kicker {
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+}
+
+.ticket-frame h2 {
+  font-family: 'Cinzel Decorative', Georgia, serif;
+  font-size: clamp(1.1rem, 4vw, 2.7rem);
+  line-height: 1.3;
+  margin: 0;
+}
+
+.ticket-script {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(1.6rem, 4vw, 2.5rem);
+}
+
+.ticket-divider {
+  color: #98733d;
+  letter-spacing: 3px;
+}
+
+.ticket-platform {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+}
+
+.ticket-price {
+  font-size: clamp(0.9rem, 3vw, 1.5rem);
+  letter-spacing: 0.08em;
+}
+
+.ticket-small {
+  font-size: clamp(0.45rem, 1.5vw, 0.65rem);
+  letter-spacing: 0.08em;
+}
+
+/* PERFORATED TICKET STUB */
+
+.ticket-stub {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+
+  flex: 0 0 19%;
+  padding: 15px 8px;
+
+  border: 2px solid #ad8849;
+  border-left: 2px dashed #865535;
+
+  mask-image: radial-gradient(
+    circle at right center,
+    transparent 15px,
+    black 16px
+  );
+
+  transition:
+    transform 0.65s cubic-bezier(.2,.8,.2,1),
+    opacity 0.65s ease;
+}
+
+.ticket-stub strong {
+  writing-mode: vertical-rl;
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+}
+
+.ticket-stub small {
+  writing-mode: vertical-rl;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+}
+
+.admission-ticket.claimed .ticket-stub {
+  transform: translate(20px, 30px) rotate(12deg);
+  opacity: 0.3;
+}
+
+/* CLAIM BUTTON */
+
+.claim-ticket {
+  margin-top: 30px;
+  padding: 12px 32px;
+
+  font-family: 'Cinzel Decorative', Georgia, serif;
+  font-size: clamp(0.75rem, 2vw, 1rem);
+
+  color: #ffe4a2;
+  background: linear-gradient(#681b2d, #310810);
+  border: 4px double #d4a84e;
+  border-radius: 4px;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 0 18px #d4a84e33,
+    0 6px 15px #0008;
+
+  transition: all 0.3s ease;
+}
+
+.claim-ticket:hover {
+  color: #fff5d4;
+  background: #85283b;
+  box-shadow: 0 0 25px #ffbd5555;
+  transform: translateY(-2px);
+}
+
+.claim-ticket:focus-visible {
+  outline: 2px solid #ffe4a2;
+  outline-offset: 5px;
+}
+
+.ticket-status {
+  min-height: 42px;
+  margin-top: 14px;
+  font-size: 0.85rem;
+  color: #e0bd7b;
+}
+
+.box-office-tagline {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(1.6rem, 4vw, 2.3rem);
+  margin: 0 0 12px;
+  color: #ffe6ab;
+}
+
+.box-office-fine-print {
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: #e0cba3;
+  margin-bottom: 20px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .admission-ticket {
+    min-height: 220px;
+  }
+
+  .ticket-body {
+    padding: 8px 12px;
+  }
+
+  .ticket-frame {
+    padding: 22px 5px;
+  }
+
+  .ticket-stub {
+    padding: 10px 4px;
+  }
+
+  .ticket-stub strong {
+    font-size: 0.65rem;
+  }
+
+  .ticket-frame::before,
+  .ticket-frame::after {
+    font-size: 1rem;
+  }
+}
