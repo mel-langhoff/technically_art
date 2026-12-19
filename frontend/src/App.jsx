@@ -1,3 +1,4 @@
+import DressRehearsal from './pages/DressRehearsal/DressRehearsal.jsx'
 import Playbill from './pages/Playbill/Playbill.jsx'
 import MainAct from './pages/MainAct/MainAct.jsx'
 import ArtOfTheAct from './pages/ArtOfTheAct/Gallery.jsx'
@@ -12,6 +13,7 @@ import background from './assets/images/hero-background.png'
 import './App.css'
 
 const pages = {
+  'dress-rehearsal': 'Dress Rehearsal',
   contact: 'The Green Room',
   home: 'Home',
   features: 'Features',
@@ -67,7 +69,9 @@ export default function App() {
 
     
 
-      {activePage === 'docs' ? (
+      {activePage === 'dress-rehearsal' ? (
+        <DressRehearsal />
+      ) : activePage === 'docs' ? (
         <Playbill />
       ) : activePage === 'features' ? (
         <MainAct />
@@ -80,11 +84,13 @@ export default function App() {
       ) : activePage === 'home' ? (
         <main className="stage-content">
 
-          <img
+          <a className="dr-door" href="#dress-rehearsal" aria-label="Sneak backstage to Dress Rehearsal">
+            <img
             className="logo"
             src={logo}
             alt="Crowned letter U"
           />
+          </a>
 
           <h1>Understudy</h1>
 

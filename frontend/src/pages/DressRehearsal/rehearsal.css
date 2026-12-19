@@ -1,0 +1,53 @@
+.dr-door {display:block; line-height:0; border-radius:50%; max-width:100%; cursor:pointer}
+.dr-door:hover,.dr-door:focus-visible {filter:drop-shadow(0 0 12px #ffca5f99)}
+.dr-door:focus-visible,.dr-wall :focus-visible {outline:3px solid #ffdc84;outline-offset:6px}
+.stage:has(> .dr-wall) {
+  background:radial-gradient(ellipse at top,#24020c33,#0f0005bc),url('../../assets/images/hero-background.png') center/cover fixed !important;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  height:auto; min-height:100svh; gap:26px; padding:36px 5vw;
+}
+.stage:has(> .dr-wall) > nav {position:relative; inset:auto; transform:none; margin:0 auto; flex-wrap:wrap; max-width:100%}
+.dr-wall {width:min(100%,1040px); text-align:center; color:#ffe7b7; font:18px/1.35 Georgia,serif}
+.dr-wall header {text-shadow:0 2px 5px #100006}
+.dr-wall header div,.dr-wall .dr-id,.dr-wall .dr-open,.dr-wall figcaption {
+  font:bold 12px/1.4 'Courier New',monospace; letter-spacing:.14em; text-transform:uppercase;
+}
+.stage .dr-wall h1 {margin:10px auto; font:900 clamp(29px,4.6vw,66px)/1.1 'Cinzel Decorative',Georgia,serif; animation:none; text-shadow:0 2px #ae6330,0 5px 8px #150003}
+.dr-wall header p,.dr-inside p {margin:8px auto; font:italic 18px/1.45 Georgia,serif; color:inherit}
+.dr-grid {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2.8%; row-gap:40px; margin:40px 0}
+.dr-wall button {cursor:pointer; color:inherit; background:none; border:none; font:inherit; text-transform:none; letter-spacing:normal; border-radius:0}
+.dr-wall .dr-card {
+  position:relative; padding:17px 18px 15px; display:flex; flex-direction:column; align-items:center;
+  background:linear-gradient(115deg,#b37e4021,transparent 40%,#92561222),radial-gradient(ellipse,#fff7df,#ecd5a8);
+  color:#311714; box-shadow:0 14px 22px #090000ac,inset 0 0 20px #85501940;
+  outline:1px solid #885e3459;outline-offset:-7px;
+  transform:rotate(-2deg);transition:transform .2s; text-align:center;
+}
+.dr-wall .dr-card:nth-child(3n+2) {transform:rotate(1.6deg) translateY(-6px)}
+.dr-wall .dr-card:nth-child(3n) {transform:rotate(-1deg)}
+.dr-wall .dr-card:is(:hover,:focus-visible) {transform:translateY(-7px);outline:3px double #ffde89;outline-offset:2px}
+.dr-card::before {content:"";position:absolute;top:-6px;left:calc(50% - 8px);width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fffcac,#ae5418 55%,#4d230f);box-shadow:1px 4px 4px #220706aa}
+.dr-frame {position:relative; width:100%; height:clamp(195px,31svh,335px); margin:10px 0 15px; border:4px double #92592c;background:#210c0a}
+.dr-frame img {display:block;width:100%;height:100%;object-fit:contain}
+.dr-stamp {position:absolute;right:-10px;bottom:2px;transform:rotate(-11deg);background:#fff0d5eb;border:3px double;color:#a11816;padding:0 6px;font:900 17px 'Courier New',monospace;letter-spacing:.08em;text-transform:uppercase}
+.dr-card strong {font:bold clamp(19px,1.6vw,23px)/1.12 Georgia,serif;color:#57121c}
+.dr-note {font:italic 16px/1.35 Georgia,serif; margin:8px 0 14px}
+.dr-card .dr-open {margin-top:auto; color:#7a1d21;letter-spacing:.05em}
+.dr-wall .dr-home {display:inline-block; background:#2a0710; color:#ffe3a1; border:3px double #c6944d; text-decoration:none; padding:9px 22px}
+.dr-home:hover,.dr-wall dialog button:hover {text-decoration:underline}
+.dr-wall dialog {width:min(94vw,960px);max-height:93svh;margin:auto; padding:0; border:4px double #e9b763; background:#210b10;color:#ffe3ad}
+.dr-wall dialog::backdrop {background:#0b0006e8}
+.dr-inside {padding:18px}
+.dr-wall .dr-close {display:block;margin-left:auto}
+.dr-inside h2 {margin:0 0 14px;font:normal 27px Georgia,serif}
+.dr-compare {display:flex; gap:14px;justify-content:center}
+.dr-compare figure {flex:1;min-width:0;margin:0}
+.dr-compare img {width:100%;height:min(52svh,47vw);object-fit:contain;background:#10060a}
+.dr-turn {display:flex;justify-content:space-between;margin-top:16px}
+@media(max-width:800px){
+ .dr-grid {grid-template-columns:1fr;width:min(94%,390px);margin:36px auto}
+ .dr-frame {height:min(84vw,360px)}
+ .dr-compare {flex-direction:column}
+ .dr-compare img {height:29svh}
+}
+@media(prefers-reduced-motion:reduce){.dr-wall .dr-card{transition:none}}
