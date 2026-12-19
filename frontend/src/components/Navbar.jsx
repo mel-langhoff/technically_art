@@ -1,12 +1,13 @@
 import React from 'react'
 
 const links = [
-  { label: 'Home', path: 'home' },
-  { label: 'Features', path: 'features' },
-  { label: 'Gallery', path: 'gallery' },
-  { label: 'Download', path: 'download' },
-  { label: 'Docs', path: 'docs' },
-  { label: 'About', path: 'about' }
+  { label: 'The Marquee', path: 'home' },
+  { label: 'Main Act', path: 'features' },
+  { label: 'Art of the Act', path: 'gallery' },
+  { label: 'Box Office', path: 'download' },
+  { label: 'Playbill', path: 'docs' },
+  { label: 'Behind the Curtain', path: 'about' },
+  { label: 'The Green Room', path: 'contact' }
 ]
 
 export default function Navbar({ activePage }) {

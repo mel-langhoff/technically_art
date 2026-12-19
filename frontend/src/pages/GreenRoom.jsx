@@ -4,37 +4,53 @@ import '../styles/GreenRoom.css'
 const inbox = 'hellodarling@understudyitstechnically.art'
 
 export default function GreenRoom() {
-  const [received, setReceived] = useState(() =>
-    new URLSearchParams(window.location.search).get('green-room') === 'thanks'
-  )
+  const [received, setReceived] = useState(false)
   const [count, setCount] = useState(0)
   const [sending, setSending] = useState(false)
-  const next = new URL(window.location.pathname, window.location.origin)
-  next.searchParams.set('green-room', 'thanks')
-  next.hash = 'contact'
+  const [error, setError] = useState('')
+  const request = React.useRef(null)
+  useEffect(() => () => request.current?.abort(), [])
 
-  useEffect(() => {
-    if (received) {
-      const url = new URL(window.location.href)
-      url.searchParams.delete('green-room')
-      window.history.replaceState(window.history.state, '', url)
-    }
-    function restore() { setSending(false) }
-    window.addEventListener('pageshow', restore)
-    return () => window.removeEventListener('pageshow', restore)
-  }, [received])
-
-  function submit(event) {
-    if (sending) { event.preventDefault(); return }
-    for (const field of event.currentTarget.querySelectorAll('[required]')) {
+  async function submit(event) {
+    event.preventDefault()
+    if (request.current) return
+    const form = event.currentTarget
+    for (const field of form.querySelectorAll('[required]')) {
       if (!field.value.trim()) {
-        event.preventDefault()
         field.setCustomValidity('Please enter more than spaces.')
         field.reportValidity()
         return
       }
     }
+    const body = new FormData(form)
+    const controller = new AbortController()
+    request.current = controller
+    const timer = setTimeout(() => controller.abort(), 15000)
+    setError('')
     setSending(true)
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST', body, headers: { Accept: 'application/json' },
+        signal: controller.signal
+      })
+      const result = await response.json().catch(() => null)
+      if (controller.signal.aborted) throw new Error('Timeout')
+      if (/activat|confirm your email/i.test(result?.message || '')) {
+        setError('This form is awaiting email activation. Your note is still here.')
+      } else if (response.ok && (result?.success === true || result?.success === 'true')) {
+        setReceived(true)
+      } else {
+        setError('FormSubmit did not confirm your note (HTTP ' + response.status + '). Your text is still here.')
+      }
+    } catch {
+      setError(controller.signal.aborted
+        ? 'No confirmation after 15 seconds. Your note may have gone through. Your text is still here.'
+        : 'Could not reach FormSubmit. Check your connection and try again.')
+    } finally {
+      clearTimeout(timer)
+      request.current = null
+      setSending(false)
+    }
   }
 
   return (
@@ -52,23 +68,23 @@ export default function GreenRoom() {
       ) : (
         <>
           <p className="gr-welcome">Questions, collaborations, or unsolicited applause?</p>
-          <form className="gr-form" action={'https://formsubmit.co/' + inbox}
+          <form className="gr-form" action={'https://formsubmit.co/ajax/' + inbox}
             method="POST" onSubmit={submit} onInput={e => e.target.setCustomValidity('')}>
             <input type="hidden" name="_subject" value="A note from the Understudy Green Room" />
-            <input type="hidden" name="_next" value={next.href} />
             <input type="text" name="_honey" hidden tabIndex={-1} autoComplete="off" />
             <label>Your name
-              <input name="name" autoComplete="name" maxLength={100} required />
+              <input name="name" readOnly={sending} autoComplete="name" maxLength={100} required />
             </label>
             <label>Email for my reply
-              <input type="email" name="email" autoComplete="email" maxLength={254} required />
+              <input readOnly={sending} type="email" name="email" autoComplete="email" maxLength={254} required />
             </label>
             <label className="gr-wide">
               <span>Your note <small>{count} / 3000</small></span>
-              <textarea name="message" rows={5} maxLength={3000} required
+              <textarea readOnly={sending} name="message" rows={5} maxLength={3000} required
                 onChange={e => setCount(e.target.value.length)} />
             </label>
             <div className="gr-wide gr-send">
+              {error && <p role="alert" style={{ color: "#ffe1b0", marginBottom: "12px" }}>{error}</p>}
               <button type="submit" className="gr-letter" disabled={sending}>
                 <span aria-hidden="true">✉</span>{sending ? 'Sending…' : 'Send my note'}
               </button>
