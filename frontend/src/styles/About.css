@@ -492,3 +492,13 @@
     transition: none !important;
   }
 }
+
+.biggie {
+  display: block;
+  width: 220px;
+  max-width: 100%;
+  height: auto;
+  margin: 24px auto;
+  border: 2px solid #c9a55c;
+  border-radius: 6px;
+}

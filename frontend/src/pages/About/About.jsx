@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
-import '../styles/About.css'
+import '../../styles/About.css'
+import biggie from './images/biggie.png'
 
 const credits = [
   ['Glass engraving', 'Mel Langhoff'],
@@ -55,6 +56,12 @@ export default function About() {
               <p>
                 "Looks like the output may involve copyrighted content."
               </p>
+
+              
+              <p>
+                <img src={biggie} alt="Biggie Smalls" className="biggie" />
+              </p>
+
 
               <p>
                 I wanted a stencil of Biggie Smalls.
