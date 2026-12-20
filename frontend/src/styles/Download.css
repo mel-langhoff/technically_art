@@ -1,277 +1,131 @@
-/* =========================
-   THE BOX OFFICE
-========================= */
-
-.box-office {
-  max-width: 850px;
-  padding: 12px 0;
-  animation: enter 0.8s ease-out both;
-}
-
-.box-office-ornament {
-  color: #d4a84e;
-  font-size: clamp(0.8rem, 3vw, 1.3rem);
-  letter-spacing: 4px;
-  text-shadow: 0 0 12px #ffb34766;
-}
-
-.stage .box-office h1 {
-  font-size: clamp(1.6rem, 5vw, 4rem);
-  margin: 14px 0 0;
-}
-
-.box-office-subtitle {
-  font-family: 'Great Vibes', cursive;
-  font-size: clamp(2rem, 4vw, 3rem);
-  color: #e6c17d;
-  margin: 8px 0 32px;
-}
-
-/* THE ADMISSION TICKET */
-
-.admission-ticket {
-  --paper: #ead4a2;
-  --ink: #652332;
-
-  display: flex;
-  width: min(100%, 650px);
-  min-height: 280px;
-  color: var(--ink);
-  filter: drop-shadow(0 15px 20px #000a);
-
-  transition: transform 0.45s ease;
-}
-
-.admission-ticket:hover {
-  transform: translateY(-6px) rotate(-1deg);
-}
-
-.ticket-body,
-.ticket-stub {
-  position: relative;
-
-  background:
-    repeating-linear-gradient(
-      0deg,
-      #78532306 0px,
-      #78532306 1px,
-      transparent 1px,
-      transparent 4px
-    ),
-    radial-gradient(
-      ellipse at center,
-      #f9e8c1,
-      #d6b77c
-    );
-}
-
-.ticket-body {
-  flex: 1;
-  min-width: 0;
-  padding: 12px 18px;
-  border: 2px solid #ad8849;
-  border-right: none;
-
-  mask-image: radial-gradient(
-    circle at left center,
-    transparent 15px,
-    black 16px
-  );
-}
-
-.ticket-frame {
-  position: relative;
-  display: flex;
+.stage:has(> .booth) {
+  background-image: url('../assets/images/box-office.png') !important;
+  background-size: 100% 100% !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  width: 100%;
+  min-height: 100vh;  display: flex;
   flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 0;
+  padding: 0 0 18px;
+  min-height: 100svh;
+  --height: max(100svh, 650px);
+}
+.stage:has(> .booth) > .navbar {
+  margin: auto 0 0;
+  max-width: 92%;
+  padding: 5px 12px;
+  background: #21060df5;
+}
+.stage:has(> .booth) .nav-link { padding: 5px; }
+.booth {
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  padding-top: calc(var(--height) * .377);
+  perspective: 950px;
+}
+.booth .pass {
+  container-type: inline-size;
+  width: min(65vw, calc(var(--height) * .97), 980px);
+  display: flex;
+  color: #631b29;
+  transform: rotate(-2deg);
+  filter: drop-shadow(0 14px 11px #090004bf);
+  transition: transform .45s ease;
+}
+.booth .pass:hover { transform: translateY(-5px) rotate(-1deg) scale(1.02); }
+.booth .pass.torn { transform: translateX(8%) rotate(0) scale(1.05); }
+.booth .pass article, .booth .pass aside {
+  background: repeating-linear-gradient(35deg,#74420b09 0 1px,transparent 1px 4px),
+    radial-gradient(ellipse,#fff2cc,#efd19a 75%,#c79354);
+  box-shadow: inset 0 0 0 2px #c08c4e, inset 0 0 20px #97521e40;
+}
+.booth .pass article {
+  width: 82%;
+  padding: 1.4cqw 3cqw;
+  mask: radial-gradient(circle at left, transparent 2.2cqw, black 2.35cqw);
+}
+.pass-frame {
+  border: .55cqw double currentColor;
+  padding: 1.5cqw 0;
+  display: grid;
+  justify-items: center;
+  position: relative;
+  gap: .35cqw;
+}
+.pass-frame::before, .pass-frame::after {
+  content: '❦';
+  position: absolute;
+  font-size: 4cqw;
+}
+.pass-frame::before { top: 1cqw; left: 1.5cqw; }
+.pass-frame::after { bottom: 1cqw; right: 1.5cqw; transform: rotate(180deg); }
+.stage .booth .pass h1 {
+  font: 900 7cqw/1.16 'Cinzel Decorative', Georgia, serif;
+  margin: .4cqw 0 0;
+  letter-spacing: 0;
+  color: inherit;
+  text-shadow: 0 1px #fff6da;
+  animation: none;
+}
+.pass-frame small { font: bold 1.65cqw/1.25 Georgia, serif; letter-spacing: .3em; }
+.pass-frame em { font: 5.6cqw/1.1 'Great Vibes', cursive; }
+.pass-frame strong { font: bold 3cqw/1.3 Georgia, serif; text-transform: uppercase; letter-spacing: .12em; }
+.pass-rule { font-size: 2.6cqw; line-height: 1; color: #976228; }
+.pass-rule::before, .pass-rule::after {
+  content: ''; display: inline-block; width: 17cqw;
+  border-top: 1px solid; vertical-align: middle; margin: 0 1cqw;
+}
+.booth .pass aside {
+  width: 18%;
+  display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  height: 100%;
-  padding: 24px 10px;
-  border: 4px double var(--ink);
+  gap: 1.5cqw;
+  border-left: .36cqw dashed #863c26;
+  mask: radial-gradient(circle at right, transparent 2.2cqw, black 2.35cqw);
+  transform-origin: left bottom;
 }
-
-.ticket-frame::before,
-.ticket-frame::after {
-  position: absolute;
-  color: var(--ink);
-  font-size: 1.8rem;
-  line-height: 1;
+.booth aside > * { writing-mode: vertical-rl; letter-spacing: .2em; font-size: 2.1cqw; }
+.booth aside span { font-size: 1.8cqw; }
+.booth .torn aside { animation: tear .85s ease-in forwards; }
+@keyframes tear {
+  35% { transform: rotate(12deg) translateX(5%); }
+  to { transform: translate(55%,125%) rotate(44deg); opacity: 0; }
 }
-
-.ticket-frame::before {
-  content: '❦';
-  top: 6px;
-  left: 6px;
-}
-
-.ticket-frame::after {
-  content: '❦';
-  bottom: 6px;
-  right: 6px;
-  transform: rotate(180deg);
-}
-
-.ticket-kicker {
-  font-size: 0.7rem;
-  letter-spacing: 0.3em;
-}
-
-.ticket-frame h2 {
-  font-family: 'Cinzel Decorative', Georgia, serif;
-  font-size: clamp(1.1rem, 4vw, 2.7rem);
-  line-height: 1.3;
-  margin: 0;
-}
-
-.ticket-script {
-  font-family: 'Great Vibes', cursive;
-  font-size: clamp(1.6rem, 4vw, 2.5rem);
-}
-
-.ticket-divider {
-  color: #98733d;
-  letter-spacing: 3px;
-}
-
-.ticket-platform {
-  font-size: 0.7rem;
-  letter-spacing: 0.2em;
-}
-
-.ticket-price {
-  font-size: clamp(0.9rem, 3vw, 1.5rem);
-  letter-spacing: 0.08em;
-}
-
-.ticket-small {
-  font-size: clamp(0.45rem, 1.5vw, 0.65rem);
-  letter-spacing: 0.08em;
-}
-
-/* PERFORATED TICKET STUB */
-
-.ticket-stub {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-evenly;
-
-  flex: 0 0 19%;
-  padding: 15px 8px;
-
-  border: 2px solid #ad8849;
-  border-left: 2px dashed #865535;
-
-  mask-image: radial-gradient(
-    circle at right center,
-    transparent 15px,
-    black 16px
-  );
-
-  transition:
-    transform 0.65s cubic-bezier(.2,.8,.2,1),
-    opacity 0.65s ease;
-}
-
-.ticket-stub strong {
-  writing-mode: vertical-rl;
-  font-size: 0.85rem;
-  letter-spacing: 0.2em;
-}
-
-.ticket-stub small {
-  writing-mode: vertical-rl;
-  font-size: 0.65rem;
-  letter-spacing: 0.1em;
-}
-
-.admission-ticket.claimed .ticket-stub {
-  transform: translate(20px, 30px) rotate(12deg);
-  opacity: 0.3;
-}
-
-/* CLAIM BUTTON */
-
-.claim-ticket {
-  margin-top: 30px;
-  padding: 12px 32px;
-
-  font-family: 'Cinzel Decorative', Georgia, serif;
-  font-size: clamp(0.75rem, 2vw, 1rem);
-
+.booth button {
+  margin-top: clamp(16px, 3svh, 38px);
+  padding: 10px 26px;
+  border: 4px double #e3b365;
+  border-radius: 5px;
   color: #ffe4a2;
-  background: linear-gradient(#681b2d, #310810);
-  border: 4px double #d4a84e;
-  border-radius: 4px;
-
+  background: linear-gradient(#741a30,#310810);
+  box-shadow: 0 5px 12px #0009;
+  font: 900 clamp(.85rem,1.2vw,1.12rem) 'Cinzel Decorative', Georgia, serif;
   cursor: pointer;
-
-  box-shadow:
-    0 0 18px #d4a84e33,
-    0 6px 15px #0008;
-
-  transition: all 0.3s ease;
 }
-
-.claim-ticket:hover {
-  color: #fff5d4;
-  background: #85283b;
-  box-shadow: 0 0 25px #ffbd5555;
-  transform: translateY(-2px);
+.booth button:hover { box-shadow: 0 0 22px #ffb94e99; }
+.booth button:focus-visible { outline: 3px solid ivory; outline-offset: 4px; }
+.booth p { color: #fff2cb; background: #1b060bdf; padding: 5px 14px; margin: 8px 0 14px; font-size: .98rem; }
+@media (max-aspect-ratio: 6/5), (max-width: 760px) {
+  .stage:has(> .booth) {
+    background: linear-gradient(transparent 55vw,#19060d 82vw), #19060d url('../assets/images/box-office.png') center top / auto 82vw no-repeat !important;
+    justify-content: flex-start;
+  }
+  .stage:has(> .booth) > .navbar { margin: 12px 0; }
+  .booth { padding-top: 32vw; perspective: none; }
+  .booth .pass { width: 91vw; }
+  .pass-frame { padding: 3cqw 0; gap: 1cqw; }
+  .pass-frame small { font-size: max(9px,1.65cqw); }
+  .booth aside > * { font-size: max(10px,2cqw); }
+  .booth aside span { font-size: max(9px,1.8cqw); }
+  .booth .pass.torn { transform: translateX(7%); }
 }
-
-.claim-ticket:focus-visible {
-  outline: 2px solid #ffe4a2;
-  outline-offset: 5px;
-}
-
-.ticket-status {
-  min-height: 42px;
-  margin-top: 14px;
-  font-size: 0.85rem;
-  color: #e0bd7b;
-}
-
-.box-office-tagline {
-  font-family: 'Great Vibes', cursive;
-  font-size: clamp(1.6rem, 4vw, 2.3rem);
-  margin: 0 0 12px;
-  color: #ffe6ab;
-}
-
-.box-office-fine-print {
-  font-size: 0.85rem;
-  line-height: 1.7;
-  color: #e0cba3;
-  margin-bottom: 20px;
-}
-
-/* MOBILE */
-
-@media (max-width: 600px) {
-  .admission-ticket {
-    min-height: 220px;
-  }
-
-  .ticket-body {
-    padding: 8px 12px;
-  }
-
-  .ticket-frame {
-    padding: 22px 5px;
-  }
-
-  .ticket-stub {
-    padding: 10px 4px;
-  }
-
-  .ticket-stub strong {
-    font-size: 0.65rem;
-  }
-
-  .ticket-frame::before,
-  .ticket-frame::after {
-    font-size: 1rem;
-  }
+@media (prefers-reduced-motion: reduce) {
+  .booth .pass, .booth .pass:hover, .booth .pass.torn { transform: none; transition: none; }
+  .booth .torn aside { animation: none; opacity: 0; }
 }

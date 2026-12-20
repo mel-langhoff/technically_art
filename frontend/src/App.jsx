@@ -1,3 +1,9 @@
+import DressRehearsal from './pages/DressRehearsal/DressRehearsal.jsx'
+import Playbill from './pages/Playbill/Playbill.jsx'
+import MainAct from './pages/MainAct/MainAct.jsx'
+import ArtOfTheAct from './pages/ArtOfTheAct/Gallery.jsx'
+import GreenRoom from './pages/GreenRoom.jsx'
+import About from './pages/About.jsx'
 import Download from './pages/Download.jsx'
 import React, { useState, useEffect } from 'react'
 import Navbar from './components/Navbar.jsx'
@@ -7,6 +13,8 @@ import background from './assets/images/hero-background.png'
 import './App.css'
 
 const pages = {
+  'dress-rehearsal': 'Dress Rehearsal',
+  contact: 'The Green Room',
   home: 'Home',
   features: 'Features',
   gallery: 'Gallery',
@@ -61,14 +69,28 @@ export default function App() {
 
     
 
-      {activePage === 'home' ? (
+      {activePage === 'dress-rehearsal' ? (
+        <DressRehearsal />
+      ) : activePage === 'docs' ? (
+        <Playbill />
+      ) : activePage === 'features' ? (
+        <MainAct />
+      ) : activePage === 'gallery' ? (
+        <ArtOfTheAct />
+      ) : activePage === 'contact' ? (
+        <GreenRoom />
+      ) : activePage === 'about' ? (
+        <About />
+      ) : activePage === 'home' ? (
         <main className="stage-content">
 
-          <img
+          <a className="dr-door" href="#dress-rehearsal" aria-label="Sneak backstage to Dress Rehearsal">
+            <img
             className="logo"
             src={logo}
             alt="Crowned letter U"
           />
+          </a>
 
           <h1>Understudy</h1>
 

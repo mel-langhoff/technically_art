@@ -1,0 +1,494 @@
+/* =========================================
+   BEHIND THE CURTAIN
+   Understudy — The Artist's Story
+========================================= */
+
+/* BACKSTAGE ENVIRONMENT */
+
+.stage:has(> .curtain) {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(15, 5, 8, 0.15),
+      rgba(15, 5, 8, 0.55)
+    ),
+    #160d09
+    url('../assets/images/behind-the-curtain.png')
+    center center / cover no-repeat fixed !important;
+
+  min-height: 100svh;
+  height: auto !important;
+  max-height: none !important;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+
+  overflow: visible !important;
+
+  gap: 40px;
+  padding: clamp(40px, 8vh, 100px) 24px 60px;
+}
+
+/* MAIN CONTENT */
+
+.curtain {
+  width: min(100%, 900px);
+  max-width: 900px;
+  height: auto;
+  flex-shrink: 0;
+
+  color: #ffefd4;
+  text-align: center;
+  font-family: Georgia, serif;
+  font-size: 18px;
+  line-height: 1.85;
+}
+
+/* PAGE HEADER */
+
+.curtain > header {
+  margin-bottom: 36px;
+  padding: 20px 12px;
+}
+
+.stage .curtain h1 {
+  font-family: 'Cinzel Decorative', Georgia, serif;
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 900;
+  line-height: 1.2;
+
+  letter-spacing: 0.01em;
+  color: #ffdc95;
+
+  margin: 20px 0;
+
+  text-shadow:
+    0 2px #813616,
+    0 5px 12px #000,
+    0 0 30px #000;
+}
+
+.curtain header p {
+  font-family: 'Poiret One', sans-serif;
+  font-size: clamp(0.85rem, 2vw, 1.1rem);
+  font-weight: 600;
+
+  color: #ffdc95;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+
+  margin: 0;
+  text-shadow: 0 2px 8px #000;
+}
+
+.curtain header span {
+  margin: 0 0.65em;
+}
+
+/* ANTIQUE GOLD ORNAMENTS */
+
+.curtain-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 16px;
+  color: #d9b879;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.curtain-line::before,
+.curtain-line::after {
+  content: '';
+  width: 25%;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #dca75b
+  );
+}
+
+.curtain-line::after {
+  transform: rotate(180deg);
+}
+
+/* THE READING PANEL */
+
+.curtain-copy {
+  position: relative;
+
+  width: 100%;
+  max-width: 820px;
+  height: auto;
+  max-height: none;
+
+  margin: 0 auto;
+  padding: clamp(24px, 6vw, 64px);
+
+  overflow: visible;
+
+  background: linear-gradient(
+    145deg,
+    rgba(37, 14, 22, 0.97),
+    rgba(20, 9, 15, 0.98)
+  );
+
+  border: 1px solid #b89558;
+  border-radius: 3px;
+
+  box-shadow:
+    0 0 0 5px #190a11,
+    0 0 0 6px #806337,
+    0 0 0 9px #190a11,
+    0 0 0 10px #48351e,
+    0 20px 70px #000b;
+}
+
+/* DECORATIVE CORNERS */
+
+.curtain-copy::before,
+.curtain-copy::after {
+  content: '❦';
+
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+
+  color: #d9b879;
+  font-size: 1.6rem;
+  line-height: 1;
+
+  padding: 0 16px;
+  background: #250e16;
+
+  pointer-events: none;
+}
+
+.curtain-copy::before {
+  top: -13px;
+}
+
+.curtain-copy::after {
+  bottom: -13px;
+  transform: translateX(-50%) rotate(180deg);
+}
+
+/* FOUNDER'S STORY */
+
+.curtain .founder-story {
+  width: 100%;
+  max-width: none;
+
+  margin: 0;
+  padding: 0;
+
+  background: transparent;
+  border: none;
+  box-shadow: none;
+
+  color: #eadfce;
+  text-align: left;
+  text-shadow: none;
+
+  font-family: Georgia, serif;
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  line-height: 1.85;
+}
+
+/* STORY SECTIONS */
+
+.curtain .founder-story section {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+
+  animation: none;
+}
+
+.curtain .founder-story > .curtain-line {
+  margin: 46px 0;
+}
+
+/* SECTION HEADINGS */
+
+.curtain h2 {
+  font-family: 'Cinzel Decorative', Georgia, serif;
+  font-size: clamp(1.15rem, 2.5vw, 1.6rem);
+  font-weight: 900;
+  font-style: normal;
+
+  color: #e6c58b;
+  line-height: 1.5;
+
+  margin: 0 0 24px;
+  text-align: center;
+}
+
+.curtain .founder-story section:first-child h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: normal;
+  font-style: italic;
+
+  line-height: 1.4;
+  margin-bottom: 36px;
+}
+
+/* BODY TEXT */
+
+.curtain section p,
+.curtain .founder-story p {
+  font-family: Georgia, serif;
+  font-size: inherit;
+  line-height: 1.85;
+
+  color: #eadfce;
+  text-align: left;
+
+  margin: 0 0 20px;
+}
+
+.curtain .founder-story strong {
+  color: #f5d89c;
+  font-weight: 700;
+}
+
+.curtain .founder-story em {
+  color: #e8c993;
+}
+
+/* OPENING DROP CAP */
+
+.curtain .founder-story section:first-child p:first-of-type::first-letter {
+  float: left;
+
+  font-family: 'Cinzel Decorative', Georgia, serif;
+  font-size: 3.8rem;
+  font-weight: 900;
+  line-height: 0.9;
+
+  color: #d9b879;
+
+  padding: 8px 10px 0 0;
+}
+
+/* CLOSING SIGNATURE */
+
+.curtain .founder-story section:last-child .curtain-line {
+  margin: 40px 0;
+}
+
+.curtain .founder-story section:last-child h2:not(:first-child) {
+  margin-top: 32px;
+  margin-bottom: 10px;
+}
+
+.curtain .founder-story section:last-child h2 + p:has(em) {
+  text-align: center;
+}
+
+/* PRODUCTION CREDITS */
+
+.curtain dl {
+  margin: 30px auto;
+  font-size: 1rem;
+}
+
+.curtain dl div {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+
+  margin: 18px 0;
+}
+
+.curtain dl div::before {
+  content: '';
+  flex: 1;
+  border-bottom: 1px dotted #bc9059;
+}
+
+.curtain dt {
+  order: -1;
+  text-align: left;
+}
+
+.curtain dd {
+  margin: 0;
+  color: #ffd888;
+  text-align: right;
+}
+
+/* FOOTER ACTIONS */
+
+.curtain > footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+
+  gap: 16px 30px;
+  margin-top: 42px;
+}
+
+.curtain button,
+.curtain a {
+  font-family: 'Poiret One', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+
+  color: #ffe0a1;
+  cursor: pointer;
+
+  text-decoration: none;
+  text-underline-offset: 5px;
+
+  transition:
+    color 0.3s,
+    box-shadow 0.3s,
+    text-shadow 0.3s;
+}
+
+.curtain button {
+  padding: 12px 26px;
+
+  background: linear-gradient(
+    #68172b,
+    #340915
+  );
+
+  border: 3px double #deb472;
+  border-radius: 5px;
+
+  box-shadow: 0 5px 20px #0006;
+}
+
+.curtain a {
+  padding: 12px 0;
+  border-bottom: 1px solid #806337;
+}
+
+.curtain button:hover,
+.curtain a:hover {
+  color: #fff;
+  text-shadow: 0 0 12px #fcb15a;
+}
+
+.curtain button:hover {
+  box-shadow: 0 0 20px #d9b87944;
+}
+
+.curtain :focus-visible {
+  outline: 2px solid #ffda95;
+  outline-offset: 5px;
+}
+
+/* NAVIGATION — ABOUT PAGE ONLY */
+
+.stage:has(> .curtain) .navbar {
+  position: sticky;
+  bottom: 16px;
+  top: auto;
+
+  z-index: 20;
+
+  transform: none;
+  margin: 0 auto;
+
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+
+  max-width: calc(100% - 30px);
+
+  background: #19080af5;
+}
+
+/* MOBILE */
+
+@media (max-width: 860px) {
+
+  .stage:has(> .curtain) {
+    padding: 40px 24px 30px;
+    gap: 30px;
+  }
+
+  .curtain {
+    width: 100%;
+    font-size: 16px;
+  }
+
+  .curtain-copy {
+    padding: 32px 26px;
+  }
+
+  .curtain header p {
+    letter-spacing: 0.1em;
+  }
+
+  .curtain .founder-story > .curtain-line {
+    margin: 32px 0;
+  }
+
+  .stage:has(> .curtain) .navbar {
+    position: relative;
+    bottom: auto;
+    max-width: 100%;
+  }
+}
+
+/* SMALL SCREENS */
+
+@media (max-width: 480px) {
+
+  .stage:has(> .curtain) {
+    padding: 30px 20px;
+
+    background:
+      linear-gradient(
+        rgba(15, 5, 8, 0.3),
+        rgba(15, 5, 8, 0.8)
+      ),
+      #160d09
+      url('../assets/images/behind-the-curtain.png')
+      center top / auto 100svh no-repeat !important;
+  }
+
+  .curtain > header {
+    padding: 10px 0;
+    margin-bottom: 24px;
+  }
+
+  .curtain-copy {
+    padding: 28px 20px;
+  }
+
+  .curtain .founder-story {
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .curtain dl {
+    font-size: 0.85rem;
+  }
+
+  .curtain > footer {
+    flex-direction: column;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .curtain *,
+  .curtain *::before,
+  .curtain *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
