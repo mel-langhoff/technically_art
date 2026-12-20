@@ -45,72 +45,34 @@ export default function About() {
           <article key="bio" className="founder-story">
 
             <section>
-              <h2>
-                Fine, I'll Build It Myself
-              </h2>
+              <h2>It All Started with Biggie Smalls</h2>
 
               <p>
-                Understudy wasn't created to make money, to take on the world with AI,
-                or to do anything revolutionary.
+                "Couldn’t generate the stencil because the image tool 
+                blocked Biggie’s portrait."
               </p>
 
               <p>
-                <strong>I just wanted better stencils, save time, learn Python, and work locally on 
-                  my machine.</strong>
+                "Looks like the output may involve copyrighted content."
               </p>
 
               <p>
-                I'm an artist, programmer, and generally curious human
-                who engraves glass and ceramic by hand using a Dremel
-                and practices pyrography on wood and bone. I love the
-                process of turning an ordinary object into something
-                beautiful, personal, and entirely unique.
+                I wanted a stencil of Biggie Smalls.
+                That's it. That's the origin story.
               </p>
 
               <p>
-                What I don't particularly love is spending hours
-                preparing a stencil before I can even pick up my Dremel.
-              </p>
-            </section>
-
-            <div className="curtain-line" aria-hidden="true">✦</div>
-
-            <section>
-              <h2>The Speedbumps</h2>
-
-              <p>
-                Coming up with a stencil for an engraving or pyrography
-                project can take a long time to get everything just right
-                and is surprisingly complicated. A beautiful illustration
-                doesn't necessarily translate into a beautiful
-                engraving. Lines need to be deliberate. Shadows need
-                to make sense. Details need to be achievable at the
-                intended physical size.
+                I engrave on glass, metal, and ceramic by hand with a Dremel
+                and do pyrography on wood and bone. I love making
+                art. I don't love spending hours preparing stencils.
               </p>
 
               <p>
-                Most tools to make stencils don't understand these distinctions.
-                The outlines produced don't do a photo justice; the shadows
-                do not look right. AI can generate impressive illustrations, but
-                neither necessarily understands what an artist actually
-                needs when working with a rotary tool and a
-                four-by-six-inch pane of glass.
+                I couldn't find software or a website that did what I wanted,
+                so I decided to build it myself.
               </p>
 
-              <p>
-                I wanted something that understood the difference. I kept looking
-                for a solution, but came up empty.
-              </p>
-
-              <p>
-                Eventually, I decided to just build it
-                myself.
-              </p>
-
-              <p>
-                Because apparently learning an entirely new programming
-                language seemed like a reasonable solution.
-              </p>
+              <p><strong>Things escalated.</strong></p>
             </section>
 
             <div className="curtain-line" aria-hidden="true">✦</div>
@@ -119,50 +81,19 @@ export default function About() {
               <h2>How Convenient</h2>
 
               <p>
-                In December 2026, I underwent back surgery. Suddenly,
-                I found myself with limited mobility, a lot of free time, and a 
-                great opportunity to sit in front of a laptop.
+                Back surgery in December 2026 left me with limited
+                mobility, a laptop and an abundance of free time.
+                Naturally, I decided to learn Python.
               </p>
 
               <p>
-                Rather than spend my recovery watching television
-                and staring at the ceiling, I decided to learn Python.
+                Several enormous model downloads, questionable
+                stencils and a considerable amount of profanity
+                later, I had local AI generating stencils on my laptop.
               </p>
 
               <p>
-                I had been to programming school so I had a background in software development,
-                and my eyes were being opened as to what Python could do. 
-                It was stunning: image processing, machine learning,
-                computer vision, local artificial intelligence.
-              </p>
-
-              <p>
-                What started as a relatively modest educational project
-                quickly became something considerably more ambitious.
-              </p>
-
-              <p>
-                There were failed experiments, questionable results,
-                enormous model downloads, painfully slow generation
-                times, and a considerable amount of profanity.
-              </p>
-
-              <p>But eventually, something worked.</p>
-
-              <p>And then something else worked.</p>
-
-                        <p>
-            At one point, I was waiting an absurd amount of time
-            for a single image to generate. Eventually, I got a
-            batch of five stencils to generate locally on my laptop
-            at an average of just over 22 seconds per image.
-            That was when the project started feeling less like
-            an experiment and more like something that could
-            actually be useful.
-          </p>
-
-              <p>
-                And suddenly, I wasn't just learning Python anymore.
+                Suddenly, I wasn't just learning Python.
                 I was building Understudy.
               </p>
             </section>
@@ -173,71 +104,19 @@ export default function About() {
               <h2>Why Understudy?</h2>
 
               <p>
-                An understudy learns the performance,
-                prepares behind the scenes, and stands ready to
-                support the production.
+                Understudy handles the preparation.
+                You make the artistic decisions.
               </p>
 
               <p>
-                Understudy is designed to occupy a similar role
-                in the creative process.
+                I can barely draw a stick figure, but that doesn't
+                mean I can't create beautiful artwork.
+                There are countless ways to be an artist.
               </p>
 
               <p>
-                It interprets photographs, explores artistic
-                possibilities, prepares stencils, and assists with
-                the technical work that happens before an artist
-                begins creating.
-              </p>
-
-              <p>But it isn't the star of the show.</p>
-
-              <p><strong>The artist is.</strong></p>
-
-              <p>
-                I don't believe generating an image and physically
-                creating a piece of artwork are interchangeable
-                experiences. There is something profoundly satisfying
-                about working with your hands, making deliberate
-                decisions, navigating imperfections, and watching
-                a physical object transform.
-              </p>
-
-              <p>
-                Understudy isn't intended to eliminate that experience.
-                It's intended to give artists more time to enjoy it.
-              </p>
-
-              
-            </section>
-
-            <div className="curtain-line" aria-hidden="true">✦</div>
-
-            <section>
-              <h2>For an Artist</h2>
-
-              <p>
-                Every feature in Understudy begins with a question:
-              </p>
-
-              <p>
-                <em>
-                  Would this actually be useful while I'm making
-                  something?
-                </em>
-              </p>
-
-              <p>
-                That question influences everything from artistic
-                style selection and line thickness to material
-                previews, physical dimensions, and print preparation.
-              </p>
-
-
-              <p>
-                The goal isn't to generate the most complicated image
-                possible. Sometimes the most useful artistic decision
-                is knowing what to leave out.
+                Understudy isn't the star of the show.
+                <strong> You are.</strong>
               </p>
             </section>
 
@@ -246,94 +125,31 @@ export default function About() {
             <section>
               <h2>So, What's the Catch?</h2>
 
-              <p>Everything is expensive.</p>
+              <p>There isn't one.</p>
 
               <p>
-                I don't believe in generation credits, subscriptions,
-                creating accounts, harvesting data, uploading personal 
-                photographs to a remote server just to have a stencil.
+                I hate subscriptions, ads, buying credits, mandatory accounts,
+                and handing over personal information just to do something
+                simple. So I built software that doesnt require any of that.
               </p>
 
               <p>
-                Understudy is being developed as a free, offline
-                Windows application powered by local artificial
-                intelligence.
+                Understudy is a free, offline application.
+                It's still in development, and I'm having a
+                ridiculous amount of fun building it.
               </p>
 
               <p>
-                Your photographs, your projects, your computer,
-                your art.
+                Your photographs.
+                Your artwork. Your business.
               </p>
 
-              <p>
-                No cloud processing. No API keys.
-                No recurring generation fees.
-              </p>
-
-              <p>
-                Just you, your tools, and a slightly overqualified
-                understudy.
-              </p>
+              <p><strong>Free means free, baby.</strong></p>
             </section>
 
             <div className="curtain-line" aria-hidden="true">✦</div>
 
             <section>
-              <h2>A Work in Progress</h2>
-
-              <p>
-                Understudy is still in active development. Some
-                things work beautifully. Some things work occasionally.
-                Some things exist primarily as ambitious ideas and
-                suspiciously long to-do lists.
-              </p>
-
-              <p>
-                I'm experimenting with local AI models, developing
-                image-processing tools, exploring artistic
-                interpretation, and learning considerably more about
-                artificial intelligence than I originally anticipated.
-              </p>
-
-              <p>
-                I'm also documenting the process because I think
-                there's value in showing how something is built,
-                not just presenting the polished result.
-              </p>
-
-              <p>
-                Understudy is as much an exploration of creativity,
-                technology, and learning as it is a piece of software.
-              </p>
-
-              <p>
-                And regardless of where the project ultimately goes,
-                it has already accomplished something important:
-                it has given me another way to create.
-              </p>
-            </section>
-
-            <div className="curtain-line" aria-hidden="true">✦</div>
-
-            <section>
-              <h2>On With the Show</h2>
-
-
-              <p>
-                I'm building a tool that makes the creative process
-                more accessible to people like me who can only draw
-                stick figures. Being unable to draw doesn't mean you're incapable of creating beautiful artwork. 
-               </p>
-               <p>There are countless ways to be an artist.
-                Understudy can prepare the performance.
-              </p>
-
-              <p>Understudy can prepare the performance.</p>
-
-              <p><strong>The rest is up to you.</strong></p>
-
-              <div className="curtain-line" aria-hidden="true">✦</div>
-
               <h2>Mel Langhoff</h2>
 
               <p>
@@ -345,9 +161,7 @@ export default function About() {
 
               <h2>UNDERSTUDY</h2>
 
-              <p>
-                <em>Technically Art.</em>
-              </p>
+              <p><em>Technically Art.</em></p>
             </section>
 
           </article>

@@ -2,7 +2,7 @@
 
 export const program = [
   ['Opening number', 'Technically art.',
-    'Understudy is a free, offline creative studio that turns your photographs into stencils. No bogus API keys. No stupidass subscriptions. No handing over your personal information just to make something cool. Turn off your Wi-Fi and print those babies out.',
+    'Understudy is a free, offline creative studio that turns your photographs into stencils. No API keys or subscriptions. No handing over your personal information just to make something cool. Turn off your Wi-Fi and print those babies out.',
     ['Working', [
       ['Local AI generation', 'Your photographs. Your computer. Your business. Generate stencils without sending your private photographs, personal artwork, and images to the cloud.'],
     ]],
@@ -11,7 +11,7 @@ export const program = [
     ]],
   ],
 
-  ['AI generation', 'Give us something to work with.',
+  ['Stencil generation', 'Give us something to work with.',
     'Pick a photograph. Understudy makes the first pass. What you do with it is entirely up to you.',
     ['Working', [
       ['Photo to stencil', 'Transform photographs into expressive black-and-white designs.'],
