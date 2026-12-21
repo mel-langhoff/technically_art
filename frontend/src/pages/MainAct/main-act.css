@@ -18,7 +18,7 @@
   pointer-events: none;
   background:
     linear-gradient(#18062910, #0c02183d),
-    url("../../assets/images/hero-background.png") center/cover;
+    url("../../assets/images/hero-background.webp") center/cover;
   filter: hue-rotate(-59deg) saturate(.78);
 }
 

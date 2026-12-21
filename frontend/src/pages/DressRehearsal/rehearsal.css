@@ -2,7 +2,7 @@
 .dr-door:hover,.dr-door:focus-visible {filter:drop-shadow(0 0 12px #ffca5f99)}
 .dr-door:focus-visible,.dr-wall :focus-visible {outline:3px solid #ffdc84;outline-offset:6px}
 .stage:has(> .dr-wall) {
-  background:radial-gradient(ellipse at top,#24020c33,#0f0005bc),url('../../assets/images/hero-background.png') center/cover fixed !important;
+  background:radial-gradient(ellipse at top,#24020c33,#0f0005bc),url('../../assets/images/hero-background.webp') center/cover fixed !important;
   display:flex; flex-direction:column; align-items:center; justify-content:center;
   height:auto; min-height:100svh; gap:26px; padding:36px 5vw;
 }

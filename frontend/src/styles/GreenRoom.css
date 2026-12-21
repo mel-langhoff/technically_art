@@ -1,6 +1,6 @@
 /* Scoped to the contact route. The old stage uses an inline background. */
 .stage:has(> .green-room) {
-  background: #06190f url('../assets/images/green-room.png') center / 100% 100% no-repeat !important;
+  background: #06190f url('../assets/images/green-room.webp') center / 100% 100% no-repeat !important;
   min-height: 100svh;
   padding: clamp(24px,5svh,72px) 0 5svh;
   display: flex;
@@ -63,31 +63,15 @@
   .gr-letter:hover span { transform: rotate(-11deg); }
 }
 .green-room :focus-visible { outline: 2px solid #fff0b9; outline-offset: 4px; }
-/* Allow seven labels to wrap, including the full theatrical names. */
-.stage .navbar:has(a[href="#contact"]) {
-  width: fit-content; max-width: 92%; flex-wrap: wrap;
-  justify-content: center; height: auto;
-}
-.stage:has(> .green-room) .navbar {
-  background: #061c14eb;
-  position: relative;
-  inset: auto;
-  transform: none;
-  margin: 0;
-}
 @media (max-width: 1200px) {
-  .stage .navbar:has(a[href="#contact"]) .nav-star { display: none; }
 }
 @media (max-aspect-ratio: 6/5), (max-width: 840px) {
   .stage:has(> .green-room) {
-    background: linear-gradient(#00160b55,#04170feb 46vw,#04170f 65vw),#04170f url('../assets/images/green-room.png') center top / 100% auto no-repeat !important;
+    background: linear-gradient(#00160b55,#04170feb 46vw,#04170f 65vw),#04170f url('../assets/images/green-room.webp') center top / 100% auto no-repeat !important;
     padding: 18vw 0 36px;
     gap: 32px;
   }
   .green-room { width: 93%; }
-  .stage .navbar:has(a[href="#contact"]) {
-    display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 10px;
-  }
 }
 
 .green-room .gr-form {

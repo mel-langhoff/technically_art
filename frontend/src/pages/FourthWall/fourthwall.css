@@ -1,425 +1,120 @@
-
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
-
-/* =========================================
-   FOURTH WALL
-   An exhibition in light and depth
-========================================= */
-
 .stage.fourth-wall-stage {
-  --fw-gold: #c4a16a;
-  --fw-gold-light: #ead2a1;
-  --fw-cream: #dfd0b9;
-  --fw-muted: #ad9980;
-
-  min-height: 100svh;
-  height: auto;
-  padding: 36px 5vw;
-  gap: 28px;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-
   background:
-    radial-gradient(
-      ellipse at 50% 30%,
-      #51372035,
-      transparent 70%
-    ),
-    repeating-linear-gradient(
-      93deg,
-      transparent 0px,
-      #b0804010 1px,
-      transparent 3px,
-      transparent 9px,
-      #00000026 10px,
-      transparent 13px
-    ),
-    repeating-linear-gradient(
-      88deg,
-      #281a12 0px,
-      #322117 17px,
-      #21150f 38px,
-      #39251a 61px,
-      #281a12 83px
-    ) !important;
-
-  color: var(--fw-cream);
+    radial-gradient(ellipse, #25130940, #100705ba),
+    url('../../house/oak-grain.webp') center/960px;
+  padding: 5vw;
 }
-
-.fourth-wall-stage > .spotlight {
-  display: none;
-}
-
-/* EXHIBITION FRAME */
-
-.fw-exhibition {
+.exhibit {
+  width: min(1240px, 100%);
   position: relative;
-  isolation: isolate;
-
-  width: min(100%, 1100px);
-  padding: 30px clamp(24px, 6vw, 85px) 28px;
-
-  display: flex;
-  flex-direction: column;
+  display: grid;
   align-items: center;
-
-  background:
-    radial-gradient(
-      ellipse at 50% 35%,
-      #39291c,
-      #1b120d 85%
-    );
-
-  border: 1px solid #927044;
-
-  box-shadow:
-    0 0 0 5px #21160e,
-    0 0 0 6px #735431,
-    0 0 0 10px #1b120d,
-    0 18px 50px #0008,
-    inset 0 0 60px #0005;
-
-  text-align: center;
+  grid-template-columns: 41% 59%;
+  padding: clamp(32px, 5vw, 90px) 3%;
+  background: radial-gradient(ellipse at 70% 45%, #433020, #140f0c 55%);
+  border: 4px double #c0985b;
+  box-shadow: 0 20px 55px #000b;
 }
-
-.fw-exhibition::before {
-  content: '';
-  position: absolute;
-  inset: 9px;
-  border: 1px solid #b9966040;
-  pointer-events: none;
-  z-index: -1;
+.exhibit section {
+  padding-left: 6%;
 }
-
-/* BOTANICAL GOLD INLAYS */
-
-.fw-botanical {
-  position: absolute;
-  width: clamp(65px, 10vw, 120px);
-  height: auto;
-  color: #b18b53;
-  opacity: .78;
-  pointer-events: none;
-  z-index: -1;
-}
-
-.fw-top-left {
-  top: 9px;
-  left: 9px;
-}
-
-.fw-top-right {
-  top: 9px;
-  right: 9px;
-  transform: scaleX(-1);
-}
-
-.fw-bottom-left {
-  bottom: 9px;
-  left: 9px;
-  transform: scaleY(-1);
-}
-
-.fw-bottom-right {
-  bottom: 9px;
-  right: 9px;
-  transform: scale(-1);
-}
-
-/* TYPOGRAPHY */
-
-.fw-header {
-  width: 100%;
-  max-width: 700px;
-}
-
-.fw-eyebrow {
-  margin: 0;
-
-  font-family: 'Poiret One', Georgia, serif;
-  font-size: .8rem;
-  font-weight: 400;
-  letter-spacing: .3em;
-  text-transform: uppercase;
-
-  color: var(--fw-gold);
-}
-
-.fw-flourish {
-  display: block;
-  width: 155px;
-  height: 23px;
-  margin: 8px auto 0;
-  color: var(--fw-gold);
-}
-
-/* Override Understudy's theatrical wordmark */
-
-.stage.fourth-wall-stage .fw-header h1 {
-  margin: 0;
-
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: clamp(3.2rem, 7vw, 5.8rem);
-  font-weight: 500;
-  line-height: .98;
-  letter-spacing: -.035em;
-  text-transform: none;
-
-  color: var(--fw-gold-light);
-
-  text-shadow: 0 3px 12px #0007;
-  animation: none;
-}
-
-.fw-tagline {
-  margin: 8px 0 14px;
-
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: clamp(1.4rem, 3vw, 2rem);
-  font-style: italic;
-  font-weight: 400;
-
-  color: var(--fw-gold);
-}
-
-.fw-description {
-  max-width: 570px;
-  margin: 0 auto 24px;
-
-  font-family: Georgia, serif;
-  font-size: clamp(.9rem, 1.5vw, 1rem);
-  line-height: 1.7;
-
-  color: var(--fw-cream);
-}
-
-/* CENTERPIECE */
-
-.fw-artwork {
-  width: min(100%, 850px);
+.exhibit h1 {
+  font-size: clamp(32px, 4vw, 68px);
   margin: 0;
 }
-
-.fw-image-frame {
-  position: relative;
-  padding: 6px;
-
-  background: #130e09;
-  border: 1px solid #a6814b;
-
-  box-shadow:
-    0 0 0 3px #21160e,
-    0 0 0 4px #795b35,
-    0 12px 35px #0007;
+.exhibit h2 {
+  margin: 8px 0 22px;
+  font: italic 600 clamp(26px, 2.6vw, 44px) ScriptSerif;
+  color: #eac486;
 }
-
-.fw-image-frame img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid #8e6c3e55;
+.exhibit p {
+  font: clamp(17px, 1.4vw, 21px)/1.65 Georgia;
+  max-width: 34ch;
 }
-
-.fw-artwork figcaption {
-  margin-top: 12px;
-
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 1rem;
-  font-style: italic;
-  letter-spacing: .04em;
-
-  color: var(--fw-muted);
-}
-
-/* CALL TO ACTION */
-
-.fw-actions {
-  width: 100%;
-  margin-top: 22px;
-}
-
-.fw-enter {
-  position: relative;
-
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-
-  min-height: 50px;
-  padding: 12px 32px;
-
-  background:
-    linear-gradient(
-      135deg,
-      #e3c48b,
-      #b58c4d
-    );
-
-  border: 1px solid #f1d8a3;
-  border-radius: 2px;
-
-  color: #281b10;
-
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 1.35rem;
-  font-weight: 600;
+.exhibit a {
+  display: inline-block;
+  background: var(--brass);
   text-decoration: none;
-
-  box-shadow:
-    0 0 0 3px #23170f,
-    0 0 0 4px #997340,
-    0 6px 20px #0006;
-
-  transition:
-    background .25s ease,
-    box-shadow .25s ease,
-    transform .25s ease;
+  color: #341913;
+  padding: 14px 24px;
+  outline: 1px solid #61380a;
+  outline-offset: -5px;
+  font: 22px Display;
+  margin: 12px 0;
 }
-
-.fw-enter:hover {
-  background:
-    linear-gradient(
-      135deg,
-      #f0d6a5,
-      #cba568
-    );
-
-  box-shadow:
-    0 0 0 3px #23170f,
-    0 0 0 4px #c4a16a,
-    0 0 24px #d5a85830;
-
-  transform: translateY(-2px);
+.exhibit a:hover {
+  filter: brightness(1.15);
 }
-
-.fw-enter:focus-visible {
-  outline: 2px solid #f0d6a5;
-  outline-offset: 8px;
+.exhibit small {
+  display: block;
+  color: #ddc6a4;
 }
-
-.fw-enter span {
-  font-family: Georgia, serif;
-  font-size: 1rem;
+.exhibit figure {
+  margin: 0;
+  min-width: 0;
 }
-
-.fw-caption {
-  margin: 15px 0 0;
-
-  font-family: Georgia, serif;
-  font-size: .75rem;
-  line-height: 1.6;
-
-  color: var(--fw-muted);
+.plates {
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.45;
+  perspective: 1000px;
 }
-
-.fw-platform {
-  margin: 5px auto 0;
-  max-width: 480px;
-
-  font-family: Georgia, serif;
-  font-size: .72rem;
-  line-height: 1.6;
-
-  color: #b5a18b;
-}
-
-/* FOURTH WALL NAVIGATION */
-
-.stage.fourth-wall-stage > .navbar {
+.plates > div {
   position: relative;
-  inset: auto;
-  transform: none;
-
-  max-width: 100%;
-  margin: 0 auto;
-
-  background: #21160f;
-  border: 1px solid #967445;
-
+  transform-style: preserve-3d;
+  width: 72%;
+  aspect-ratio: 784/528;
+}
+.plates > div > div {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, #fff2, transparent 35% 70%, #fff1);
+  border: 1px solid #fddca3;
   box-shadow:
-    0 0 0 3px #21160f,
-    0 0 0 4px #644a2e,
-    0 8px 20px #0005;
+    inset 0 -3px 14px #ffbe6366,
+    0 0 8px #ffb74966;
 }
-
-.fourth-wall-stage .navbar::before,
-.fourth-wall-stage .navbar::after {
-  display: none;
+.plates i {
+  position: absolute;
+  inset: 2%;
+  mask: center/contain no-repeat;
+  background: #ffdfa9;
 }
-
-.fourth-wall-stage .nav-link {
-  color: #c4a16a;
+.exhibit label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #efd5a8;
+  font: italic 600 19px ScriptSerif;
 }
-
-.fourth-wall-stage .nav-link:hover,
-.fourth-wall-stage .nav-link.active {
-  color: #f1d8a3;
-  text-shadow: 0 0 10px #d5b37555;
+.exhibit input {
+  width: 40%;
+  accent-color: #e5b868;
+  cursor: ew-resize;
 }
-
-/* MOBILE */
-
-@media (max-width: 760px) {
-  .stage.fourth-wall-stage {
-    padding: 24px 20px;
-    gap: 24px;
-  }
-
-  .fw-exhibition {
-    padding: 28px 20px 25px;
-  }
-
-  .fw-botanical {
-    width: 65px;
-    opacity: .5;
-  }
-
-  .fw-eyebrow {
-    font-size: .7rem;
-    letter-spacing: .2em;
-  }
-
-  .fw-description {
-    font-size: .9rem;
-    line-height: 1.6;
-    margin-bottom: 20px;
-  }
-
-  .fw-image-frame {
-    padding: 4px;
-  }
-
-  .fw-enter {
-    font-size: 1.2rem;
-    padding: 12px 22px;
-  }
-
-  .stage.fourth-wall-stage > .navbar {
+@media (max-width: 850px) {
+  .exhibit {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 5px 10px;
+    flex-direction: column;
+    padding: 40px 15px;
+    text-align: center;
   }
-
-  .stage.fourth-wall-stage > .navbar .nav-link {
-    font-size: .85rem;
+  .exhibit section {
+    padding: 0;
   }
-
-  .fourth-wall-stage .nav-star {
-    display: none;
+  .exhibit figure {
+    width: 100%;
+    max-width: 540px;
   }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .fw-enter {
-    transition: none;
+  .exhibit label {
+    font-size: 16px;
   }
-
-  .fw-enter:hover {
-    transform: none;
+  .exhibit input {
+    width: 31%;
+  }
+  .exhibit p {
+    margin-inline: auto;
   }
 }

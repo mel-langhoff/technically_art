@@ -48,26 +48,9 @@ export default function About() {
             <section>
               <h2>It All Started with Biggie Smalls</h2>
 
-              <p>
-                "Couldn’t generate the stencil because the image tool 
-                blocked Biggie’s portrait."
-              </p>
-
-              <p>
-                "Looks like the output may involve copyrighted content."
-              </p>
-
-              
-              <p>
-                <img src={biggie} alt="Biggie Smalls" className="biggie" />
-              </p>
-
-
-              <p>
-                I wanted a stencil of Biggie Smalls.
-                That's it. That's the origin story.
-              </p>
-
+              <img src={biggie} alt="Biggie Smalls wearing a crown" className="biggie" />
+              <p>I wanted a stencil of Biggie Smalls. That’s it. That’s the origin story.</p>
+              <p>The image tool blocked his portrait. “Looks like the output may involve copyrighted content.”</p>
               <p>
                 I engrave on glass, metal, and ceramic by hand with a Dremel
                 and do pyrography on wood and bone. I love making
@@ -137,7 +120,7 @@ export default function About() {
               <p>
                 I hate subscriptions, ads, buying credits, mandatory accounts,
                 and handing over personal information just to do something
-                simple. So I built software that doesnt require any of that.
+                simple. So I built software that doesn’t require any of that.
               </p>
 
               <p>

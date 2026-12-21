@@ -1,4 +1,3 @@
-
 import React from 'react'
 
 const links = [
@@ -8,33 +7,46 @@ const links = [
   { label: 'Box Office', path: 'download' },
   { label: 'Fourth Wall', path: 'fourth-wall' },
   { label: 'Behind the Curtain', path: 'about' },
-  { label: 'The Green Room', path: 'contact' }
+  { label: 'The Green Room', path: 'contact' },
 ]
 
 export default function Navbar({ activePage }) {
+  const [open, setOpen] = React.useState(false)
+  const trigger = React.useRef(null)
+  const current = links.find((item) => item.path === activePage)
   return (
-    <nav className="navbar" aria-label="Main navigation">
-      {links.map((link, index) => (
-        <React.Fragment key={link.path}>
-          {index > 0 && (
-            <span className="nav-star" aria-hidden="true">
-              ✦
-            </span>
-          )}
-
+    <nav
+      className="house"
+      aria-label="Main navigation"
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') {
+          setOpen(false)
+          trigger.current?.focus()
+        }
+      }}
+    >
+      <button
+        ref={trigger}
+        type="button"
+        aria-expanded={open}
+        aria-controls="house-links"
+        onClick={() => setOpen(!open)}
+      >
+        {current?.label || 'Understudy'}{' '}
+        <span>{open ? 'Close ×' : 'Menu ☰'}</span>
+      </button>
+      <div id="house-links" data-open={open}>
+        {links.map(({ label, path }) => (
           <a
-            href={`#${link.path}`}
-            className={`nav-link ${
-              activePage === link.path ? 'active' : ''
-            }`}
-            aria-current={
-              activePage === link.path ? 'page' : undefined
-            }
+            key={path}
+            href={'#' + path}
+            aria-current={path === activePage ? 'page' : undefined}
+            onClick={() => setOpen(false)}
           >
-            {link.label}
+            {label}
           </a>
-        </React.Fragment>
-      ))}
+        ))}
+      </div>
     </nav>
   )
 }

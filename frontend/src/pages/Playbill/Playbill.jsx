@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react'
 import { chapters } from './chapters.js'
-import logo from '../../assets/images/logo.png'
+import logo from '../../assets/images/logo.webp'
 import './playbill.css'
 
 function Cover() {

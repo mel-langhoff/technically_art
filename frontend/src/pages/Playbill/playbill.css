@@ -1,7 +1,7 @@
 .stage:has(> .pb-book) {
   height:auto; min-height:100svh; padding:32px 4vw 26px; gap:26px;
   display:flex; flex-direction:column; justify-content:center; align-items:center;
-  background:radial-gradient(ellipse at 50% 25%,#210c0c44,#0e0105ac),url('../../assets/images/hero-background.png') center/cover !important;
+  background:radial-gradient(ellipse at 50% 25%,#210c0c44,#0e0105ac),url('../../assets/images/hero-background.webp') center/cover !important;
 }
 .stage:has(> .pb-book) > nav {
   position:relative; inset:auto; transform:none; margin:0 auto;
@@ -28,7 +28,7 @@
 .pb-poster {
   flex:1; min-height:97cqw; position:relative; display:flex; align-items:center;
   justify-content:center; flex-direction:column; color:#ffe6a0;
-  background:radial-gradient(ellipse,#30020a26,#1b0006a8),url('../../assets/images/hero-background.png') center/auto 100%;
+  background:radial-gradient(ellipse,#30020a26,#1b0006a8),url('../../assets/images/hero-background.webp') center/auto 100%;
   text-shadow:0 2px 2px #420000,0 4px 8px #000;
 }
 .pb-poster::before {

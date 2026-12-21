@@ -1,4 +1,3 @@
-
 import NotFound from './pages/NotFound/NotFound.jsx'
 import DressRehearsal from './pages/DressRehearsal/DressRehearsal.jsx'
 import Playbill from './pages/Playbill/Playbill.jsx'
@@ -11,8 +10,8 @@ import FourthWall from './pages/FourthWall/FourthWall.jsx'
 import React, { useState, useEffect } from 'react'
 import Navbar from './components/Navbar.jsx'
 import Marquee from './components/Marquee.jsx'
-import logo from './assets/images/logo.png'
-import background from './assets/images/hero-background.png'
+import logo from './assets/images/logo.webp'
+
 import './App.css'
 
 const pages = {
@@ -24,7 +23,7 @@ const pages = {
   gallery: 'Gallery',
   download: 'Download',
   docs: 'Documentation',
-  about: 'About'
+  about: 'About',
 }
 
 function getCurrentPage() {
@@ -59,9 +58,10 @@ export default function App() {
       about: 'Behind the Curtain | Understudy',
       contact: 'The Green Room | Understudy',
       'dress-rehearsal': 'Nothing to See Here…',
-      'fourth-wall': 'Fourth Wall — Art Has Depth | Understudy'
+      'fourth-wall': 'Fourth Wall — Art Has Depth | Understudy',
     }
 
+    window.scrollTo(0, 0)
     document.title = titles[activePage] || titles.home
   }, [activePage])
 
@@ -69,69 +69,65 @@ export default function App() {
     const stage = event.currentTarget
     const bounds = stage.getBoundingClientRect()
 
-    stage.style.setProperty(
-      '--light-x',
-      `${event.clientX - bounds.left}px`
-    )
+    stage.style.setProperty('--light-x', `${event.clientX - bounds.left}px`)
 
-    stage.style.setProperty(
-      '--light-y',
-      `${event.clientY - bounds.top}px`
-    )
+    stage.style.setProperty('--light-y', `${event.clientY - bounds.top}px`)
   }
 
   return (
-    <div
-      className={`stage ${activePage === 'fourth-wall' ? 'fourth-wall-stage' : ''}`}
-      style={{ backgroundImage: `url(${background})` }}
-      onPointerMove={moveSpotlight}
-    >
-      <div className="spotlight" aria-hidden="true" />
-
-      {activePage === 'not-found' ? (
-        <NotFound />
-      ) : activePage === 'dress-rehearsal' ? (
-        <DressRehearsal />
-      ) : activePage === 'fourth-wall' ? (
-        <FourthWall />
-      ) : activePage === 'docs' ? (
-        <Playbill />
-      ) : activePage === 'features' ? (
-        <MainAct />
-      ) : activePage === 'gallery' ? (
-        <ArtOfTheAct />
-      ) : activePage === 'contact' ? (
-        <GreenRoom />
-      ) : activePage === 'about' ? (
-        <About />
-      ) : activePage === 'home' ? (
-        <main className="stage-content">
-          <a
-            className="dr-door"
-            href="#dress-rehearsal"
-            aria-label="Sneak backstage to Dress Rehearsal"
-          >
-            <img
-              className="logo"
-              src={logo}
-              alt="Crowned letter U"
-            />
-          </a>
-
-          <h1>Understudy</h1>
-
-          <Marquee text="Technically Art." />
-        </main>
-      ) : activePage === 'download' ? (
-        <Download />
-      ) : (
-        <main className="stage-content inner-page">
-          <h1>{pages[activePage]}</h1>
-          <p>Coming soon.</p>
-        </main>
+    <>
+      {activePage !== 'home' && (
+        <Navbar key={activePage} activePage={activePage} />
       )}
+      <div
+        data-page={activePage}
+        className={`stage ${activePage === 'fourth-wall' ? 'fourth-wall-stage' : ''}`}
 
-      <Navbar activePage={activePage} />
-    </div>
+        onPointerMove={moveSpotlight}
+      >
+        <div className="spotlight" aria-hidden="true" />
+
+        {activePage === 'not-found' ? (
+          <NotFound />
+        ) : activePage === 'dress-rehearsal' ? (
+          <DressRehearsal />
+        ) : activePage === 'fourth-wall' ? (
+          <FourthWall />
+        ) : activePage === 'docs' ? (
+          <Playbill />
+        ) : activePage === 'features' ? (
+          <MainAct />
+        ) : activePage === 'gallery' ? (
+          <ArtOfTheAct />
+        ) : activePage === 'contact' ? (
+          <GreenRoom />
+        ) : activePage === 'about' ? (
+          <About />
+        ) : activePage === 'home' ? (
+          <main className="stage-content">
+            <a
+              className="dr-door"
+              href="#dress-rehearsal"
+              aria-label="Sneak backstage to Dress Rehearsal"
+            >
+              <img className="logo" src={logo} alt="Crowned letter U" />
+            </a>
+
+            <h1>Understudy</h1>
+
+            <Marquee text="Technically Art." />
+          </main>
+        ) : activePage === 'download' ? (
+          <Download />
+        ) : (
+          <main className="stage-content inner-page">
+            <h1>{pages[activePage]}</h1>
+            <p>Coming soon.</p>
+          </main>
+        )}
+
+        {activePage === 'home' && <Navbar activePage={activePage} />}
+      </div>
+    </>
   )
 }

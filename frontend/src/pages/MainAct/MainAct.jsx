@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { program } from './program.js'
-import portrait from './portrait.webp'
-import stencil from './stencil.webp'
+import portrait from '../ArtOfTheAct/images/bob-dylan.webp'
+import stencil from '../ArtOfTheAct/images/bob-dylan-stencil.webp'
 import banjo from './57 babies.jpg'
 import './main-act.css'
 
@@ -17,7 +17,7 @@ function Ornament() {
 
 export default function MainAct() {
   const [index, choose] = useState(0)
-  const [label, title, intro, ...groups] = program[index]
+  const [, title, intro, ...groups] = program[index]
 
   return (
     <main className="ma-show">
@@ -32,9 +32,9 @@ export default function MainAct() {
 
         <section
           className="ma-index"
-          aria-label="The repertoire"
+          aria-label="In the studio"
         >
-          <div>The repertoire</div>
+          <div>In the studio</div>
 
           <select
             aria-label="Choose a section"
@@ -119,21 +119,8 @@ export default function MainAct() {
             </section>
           )}
 
-          {label === 'Fourth Wall' ? (
-            <a
-              className="ma-link ma-demo"
-              href="https://fourthwall.understudyitstechnically.art/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Break the Fourth Wall ↗
-            </a>
-          ) : (
-            <a className="ma-link" href="#gallery">
-              Explore Art of the Act →
-            </a>
-          )}
-
+          {index === 3 ? <a className="ma-link" href="#download">Visit the Box Office →</a> :
+            <a className="ma-link" href="#gallery">Explore Art of the Act →</a>}
         </article>
       </div>
     </main>
