@@ -1,5 +1,5 @@
 .stage:has(> .booth) {
-  background-image: url('../assets/images/box-office.png') !important;
+  background-image: url('../assets/images/box-office.webp') !important;
   background-size: 100% 100% !important;
   background-position: center center !important;
   background-repeat: no-repeat !important;
@@ -12,12 +12,6 @@
   padding: 0 0 18px;
   min-height: 100svh;
   --height: max(100svh, 650px);
-}
-.stage:has(> .booth) > .navbar {
-  margin: auto 0 0;
-  max-width: 92%;
-  padding: 5px 12px;
-  background: #21060df5;
 }
 .stage:has(> .booth) .nav-link { padding: 5px; }
 .booth {
@@ -113,10 +107,9 @@
 .booth p { color: #fff2cb; background: #1b060bdf; padding: 5px 14px; margin: 8px 0 14px; font-size: .98rem; }
 @media (max-aspect-ratio: 6/5), (max-width: 760px) {
   .stage:has(> .booth) {
-    background: linear-gradient(transparent 55vw,#19060d 82vw), #19060d url('../assets/images/box-office.png') center top / auto 82vw no-repeat !important;
+    background: linear-gradient(transparent 55vw,#19060d 82vw), #19060d url('../assets/images/box-office.webp') center top / auto 82vw no-repeat !important;
     justify-content: flex-start;
   }
-  .stage:has(> .booth) > .navbar { margin: 12px 0; }
   .booth { padding-top: 32vw; perspective: none; }
   .booth .pass { width: 91vw; }
   .pass-frame { padding: 3cqw 0; gap: 1cqw; }

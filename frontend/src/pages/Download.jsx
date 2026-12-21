@@ -22,11 +22,12 @@ export default function Download() {
         </aside>
       </div>
       <button type="button" onClick={() => setTorn(!torn)} aria-describedby="release">
-        {torn ? 'Reset ticket' : 'Claim your ticket'}
+        {torn ? 'Reset ticket' : 'Tear the ticket'}
       </button>
       <p id="release" role="status">
         {torn ? 'Stub torn! The Windows app is still in rehearsal.' : 'Windows download coming soon'}
       </p>
+      {torn && <a href="#fourth-wall">Try Fourth Wall while you wait →</a>}
     </main>
   )
 }

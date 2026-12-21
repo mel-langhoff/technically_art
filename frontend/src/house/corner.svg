@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 170">
+<defs>
+<linearGradient id="gold" x2=".7" y2=".8"><stop stop-color="#a06826"/><stop offset=".23" stop-color="#ffe6a3"/><stop offset=".44" stop-color="#ba7b33"/><stop offset=".63" stop-color="#ffde8a"/><stop offset="1" stop-color="#89501a"/></linearGradient>
+<g id="vine" fill="none" stroke="url(#gold)" stroke-width="1.5">
+<path d="M3 148C4 30 27 6 131 6H170M3 144C7 87 33 61 64 43S117 28 112 14C108 3 88 10 99 19Q104 22 104 16"/>
+<path d="M32 68C40 51 36 29 55 28C68 27 67 42 58 41Q51 40 55 35M53 50C80 37 92 50 89 58C85 69 71 62 79 56"/>
+<path fill="url(#gold)" stroke="none" d="M12 108Q19 65 15 55Q34 65 12 108M17 98C32 71 48 74 45 57Q50 76 17 98M63 44Q77 26 89 29Q77 31 63 44M47 52Q68 41 69 56Q58 48 47 52M34 20Q61 6 81 12Q65 22 34 20M106 29Q125 12 152 12Q142 24 106 29"/>
+</g>
+</defs>
+<use href="#vine"/><use href="#vine" transform="matrix(0 1 1 0 0 0)"/>
+<g fill="url(#gold)" stroke="#4d2a10" stroke-width=".7">
+<path d="M45 45Q8 37 9 17Q28 18 45 45M45 45Q37 8 17 9Q18 28 45 45"/>
+<path d="M44 44C41 23 23 11 4 4Q18 38 44 44"/><path d="M47 47L26 26" stroke="#77501e"/>
+<path d="M50 50Q60 62 73 73Q57 67 50 50"/>
+</g></svg>

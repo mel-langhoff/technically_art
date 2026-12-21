@@ -13,7 +13,7 @@
       rgba(15, 5, 8, 0.55)
     ),
     #160d09
-    url('../assets/images/behind-the-curtain.png')
+    url('../assets/images/behind-the-curtain.webp')
     center center / cover no-repeat fixed !important;
 
   min-height: 100svh;
@@ -388,27 +388,6 @@
   outline-offset: 5px;
 }
 
-/* NAVIGATION — ABOUT PAGE ONLY */
-
-.stage:has(> .curtain) .navbar {
-  position: sticky;
-  bottom: 16px;
-  top: auto;
-
-  z-index: 20;
-
-  transform: none;
-  margin: 0 auto;
-
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-
-  max-width: calc(100% - 30px);
-
-  background: #19080af5;
-}
-
 /* MOBILE */
 
 @media (max-width: 860px) {
@@ -434,12 +413,6 @@
   .curtain .founder-story > .curtain-line {
     margin: 32px 0;
   }
-
-  .stage:has(> .curtain) .navbar {
-    position: relative;
-    bottom: auto;
-    max-width: 100%;
-  }
 }
 
 /* SMALL SCREENS */
@@ -455,7 +428,7 @@
         rgba(15, 5, 8, 0.8)
       ),
       #160d09
-      url('../assets/images/behind-the-curtain.png')
+      url('../assets/images/behind-the-curtain.webp')
       center top / auto 100svh no-repeat !important;
   }
 
