@@ -1,87 +1,357 @@
 .stage:has(> .ma-show) {
-  background:#100719!important; height:auto; min-height:100svh;
-  display:flex; flex-direction:column; align-items:center; justify-content:center;
-  padding:30px 5vw; gap:24px;
+  background: #100719 !important;
+  height: auto;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 5vw;
+  gap: 24px;
 }
+
 .stage:has(> .ma-show)::before {
-  content:""; position:absolute; inset:0; z-index:-2; pointer-events:none;
-  background:linear-gradient(#18062910,#0c02183d),url("../../assets/images/hero-background.png") center/cover;
-  filter:hue-rotate(-59deg) saturate(.78);
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    linear-gradient(#18062910, #0c02183d),
+    url("../../assets/images/hero-background.png") center/cover;
+  filter: hue-rotate(-59deg) saturate(.78);
 }
+
 .stage:has(> .ma-show) > nav {
-  position:relative; inset:auto; margin:0 auto; transform:none;
-  background:#17091ee6; max-width:100%; flex-wrap:wrap;
+  position: relative;
+  inset: auto;
+  margin: 0 auto;
+  transform: none;
+  background: #17091ee6;
+  max-width: 100%;
+  flex-wrap: wrap;
 }
-.ma-show { width:min(1040px,85vw); color:#ffe0a0; font:17px/1.38 Georgia,serif }
+
+/* Main heading */
+
+.ma-show {
+  width: min(1040px, 85vw);
+  color: #ffe0a0;
+  font: 17px/1.38 Georgia, serif;
+}
+
 .stage .ma-show h1 {
-  margin:0 0 22px; display:flex; justify-content:center; align-items:center; gap:2vw;
-  font:900 clamp(32px,4.3vw,64px)/1.1 "Cinzel Decorative",Georgia,serif;
-  color:#ffe5a0; text-shadow:0 2px #98580f,0 4px #452005,0 8px 12px #000;
-  animation:none;
+  margin: 0 0 22px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2vw;
+  font: 900 clamp(32px, 4.3vw, 64px)/1.1
+    "Cinzel Decorative", Georgia, serif;
+  color: #ffe5a0;
+  text-shadow:
+    0 2px #98580f,
+    0 4px #452005,
+    0 8px 12px #000;
+  animation: none;
 }
-.ma-show h1 svg { width:16%; color:#f7ca72 }
-.ma-show h1 svg:last-child { transform:scaleX(-1) }
+
+.ma-show h1 svg {
+  width: 16%;
+  color: #f7ca72;
+}
+
+.ma-show h1 svg:last-child {
+  transform: scaleX(-1);
+}
+
+/* Book layout */
+
 .ma-book {
-  display:grid; grid-template-columns:30% 1fr; padding:6px;
-  background:linear-gradient(130deg,#ffe2a0,#89541d 28%,#ffe699 53%,#6c3c14 80%,#edbe6d);
-  border:1px solid #ffde99; outline:1px solid #d6aa66; outline-offset:4px;
-  box-shadow:0 18px 45px #000c;
+  display: grid;
+  grid-template-columns: 30% minmax(0, 1fr);
+  padding: 6px;
+  background: linear-gradient(
+    130deg,
+    #ffe2a0,
+    #89541d 28%,
+    #ffe699 53%,
+    #6c3c14 80%,
+    #edbe6d
+  );
+  border: 1px solid #ffde99;
+  outline: 1px solid #d6aa66;
+  outline-offset: 4px;
+  box-shadow: 0 18px 45px #000c;
 }
+
+/* Repertoire navigation */
+
 .ma-index {
-  background:radial-gradient(ellipse at top,#522346,transparent 68%),#180b22;
-  padding:20px 12px; display:flex; flex-direction:column; gap:1px;
-  box-shadow:inset -8px 0 18px #0006;
+  background:
+    radial-gradient(
+      ellipse at top,
+      #522346,
+      transparent 68%
+    ),
+    #180b22;
+  padding: 20px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  box-shadow: inset -8px 0 18px #0006;
 }
-.ma-index > div,.ma-show #ma-page h3 {
-  font: bold 12px/1.4 Georgia,serif; text-transform:uppercase;
-  letter-spacing:.16em; text-align:center;
+
+.ma-index > div {
+  font: bold 12px/1.4 Georgia, serif;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  text-align: center;
+  margin: 0 0 14px;
+  color: #f5cf83;
 }
-.ma-index > div { margin:0 0 14px; color:#f5cf83 }
-.ma-index select { display:none }
+
+.ma-index select {
+  display: none;
+}
+
 .ma-index button {
-  display:flex; gap:12px; align-items:center; text-align:left;
-  background:none; color:#ffe9bd; border:0; border-top:1px solid #e8b9673b;
-  border-radius:0; padding:7px 10px; flex:1;
-  font:clamp(16px,1.4vw,20px)/1.25 Georgia,serif;
-  letter-spacing:0; text-transform:none; cursor:pointer;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  text-align: left;
+  background: none;
+  color: #ffe9bd;
+  border: 0;
+  border-top: 1px solid #e8b9673b;
+  border-radius: 0;
+  padding: 16px 10px;
+  flex: 0 0 auto;
+  font: clamp(16px, 1.4vw, 20px)/1.25 Georgia, serif;
+  letter-spacing: 0;
+  text-transform: none;
+  cursor: pointer;
 }
-.ma-index button small { font:13px Georgia; color:#dab477 }
-.ma-index button:hover { background:#ffdf9326 }
+
+.ma-index button small {
+  font: 13px Georgia;
+  color: #dab477;
+}
+
+.ma-index button:hover {
+  background: #ffdf9326;
+}
+
 .ma-index button[aria-pressed=true] {
-  background:linear-gradient(105deg,#a36527,#ffe49c 30%,#eabc6b 83%,#a2662d);
-  color:#2a0f21; box-shadow:inset 0 0 0 1px #ffda85;
+  background: linear-gradient(
+    105deg,
+    #a36527,
+    #ffe49c 30%,
+    #eabc6b 83%,
+    #a2662d
+  );
+  color: #2a0f21;
+  box-shadow: inset 0 0 0 1px #ffda85;
 }
-.ma-index button[aria-pressed=true] small { color:inherit }
-.ma-index button[aria-pressed=true]::after { content:"✦"; margin-left:auto }
-.ma-show :focus-visible { outline:3px solid #55bfff; outline-offset:2px }
+
+.ma-index button[aria-pressed=true] small {
+  color: inherit;
+}
+
+.ma-index button[aria-pressed=true]::after {
+  content: "✦";
+  margin-left: auto;
+}
+
+.ma-show :focus-visible {
+  outline: 3px solid #55bfff;
+  outline-offset: 2px;
+}
+
+/* Parchment content */
+
 .ma-show #ma-page {
-  color:#38201b; text-align:left; padding:24px clamp(20px,3vw,46px);
-  background:linear-gradient(90deg,#61331533,transparent 5%,transparent 94%,#80461916),
-    radial-gradient(ellipse at top,#fff8e4,#efdaac);
-  outline:4px double #a47842; outline-offset:-10px;
+  min-width: 0;
+  color: #38201b;
+  text-align: left;
+  padding: 24px clamp(20px, 3vw, 46px);
+  background:
+    linear-gradient(
+      90deg,
+      #61331533,
+      transparent 5%,
+      transparent 94%,
+      #80461916
+    ),
+    radial-gradient(
+      ellipse at top,
+      #fff8e4,
+      #efdaac
+    );
+  outline: 4px double #a47842;
+  outline-offset: -10px;
 }
+
 .ma-show #ma-page h2 {
-  font:normal clamp(26px,2.4vw,36px)/1.12 Georgia,serif; color:#51142a;
-  text-align:center; margin:0; text-shadow:none; letter-spacing:0; text-transform:none;
+  font: normal clamp(26px, 2.4vw, 36px)/1.12
+    Georgia, serif;
+  color: #51142a;
+  text-align: center;
+  margin: 0;
+  text-shadow: none;
+  letter-spacing: 0;
+  text-transform: none;
 }
-.ma-show #ma-page p { margin:6px 0; font:16px/1.36 Georgia,serif; color:inherit }
-.ma-show #ma-page header p { font-style:italic; text-align:center; font-size:17px }
-.ma-show #ma-page strong { color:#581732; margin-right:4px }
-.ma-show #ma-page h3 {
-  display:flex; align-items:center; gap:10px; margin:14px 0 4px; color:#642039;
+
+.ma-show #ma-page p {
+  margin: 6px 0;
+  font: 16px/1.36 Georgia, serif;
+  color: inherit;
 }
-.ma-show #ma-page h3[data-status="Working"] { color:#16513a }
-.ma-show #ma-page h3[data-status="Prototyped"] { color:#77410f }
-.ma-show #ma-page h3::after { content:""; flex:1; border-top:1px solid #a47d49a3 }
-.ma-pair { display:flex; justify-content:center; align-items:center; gap:12px; margin:14px auto; color:#8c5314; text-decoration:none }
-.ma-pair img { width:42%; max-width:192px; border:3px double #704014; box-shadow:0 3px 6px #56280844 }
-.ma-link { display:block; width:fit-content; margin:16px auto 0; color:#661936; font:italic 16px Georgia; text-underline-offset:4px }
-@media(max-width:880px){
-  .ma-show { width:88vw }
-  .ma-book { grid-template-columns:1fr }
-  .ma-index button { display:none }
-  .ma-index select { display:block; width:100%; color:#311127; background:#ffe7b7; padding:8px; font:18px Georgia }
-  .ma-index { padding:12px }
-  .ma-index > div { margin-bottom:8px }
-  .ma-show h1 svg { width:11% }
+
+.ma-show #ma-page header p {
+  font-style: italic;
+  text-align: center;
+  font-size: 17px;
+  margin: 12px 0 20px;
+}
+
+.ma-show #ma-page strong {
+  color: #581732;
+  margin-right: 4px;
+}
+
+.ma-details {
+  margin: 20px 0;
+}
+
+.ma-details > div {
+  margin-bottom: 12px;
+}
+
+/* Dylan comparison */
+
+.ma-pair {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin: 14px auto;
+  color: #8c5314;
+  text-decoration: none;
+}
+
+.ma-pair img {
+  width: 42%;
+  max-width: 192px;
+  height: auto;
+  border: 3px double #704014;
+  box-shadow: 0 3px 6px #56280844;
+}
+
+/* Banjo, 57 Ways */
+
+.ma-banjo {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  margin: 20px auto;
+  text-align: center;
+  color: #661936;
+  text-decoration: none;
+}
+
+.ma-banjo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 3px double #704014;
+  box-shadow: 0 4px 12px #56280844;
+  transition: filter .25s ease;
+}
+
+.ma-banjo:hover img {
+  filter: brightness(1.08);
+}
+
+.ma-banjo small {
+  display: block;
+  margin-top: 10px;
+  font: italic 13px Georgia, serif;
+  letter-spacing: .05em;
+}
+
+/* Links */
+
+.ma-link {
+  display: block;
+  width: fit-content;
+  margin: 16px auto 0;
+  color: #661936;
+  font: italic 16px Georgia, serif;
+  text-underline-offset: 4px;
+}
+
+.ma-demo {
+  padding: 12px 24px;
+  margin: 24px auto 8px;
+  color: #ffe5a0;
+  background: #51142a;
+  border: 3px double #c69a50;
+  text-decoration: none;
+  text-align: center;
+  transition: background .2s ease;
+}
+
+.ma-demo:hover {
+  background: #79233f;
+  color: #fff0c4;
+}
+
+/* Responsive layout */
+
+@media (max-width: 880px) {
+  .ma-show {
+    width: 88vw;
+  }
+
+  .ma-book {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ma-index button {
+    display: none;
+  }
+
+  .ma-index select {
+    display: block;
+    width: 100%;
+    color: #311127;
+    background: #ffe7b7;
+    padding: 8px;
+    font: 18px Georgia;
+  }
+
+  .ma-index {
+    padding: 12px;
+  }
+
+  .ma-index > div {
+    margin-bottom: 8px;
+  }
+
+  .ma-show h1 svg {
+    width: 11%;
+  }
+
+  .ma-banjo {
+    max-width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ma-banjo img,
+  .ma-demo {
+    transition: none;
+  }
 }

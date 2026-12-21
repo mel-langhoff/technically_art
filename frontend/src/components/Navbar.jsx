@@ -1,3 +1,4 @@
+
 import React from 'react'
 
 const links = [
@@ -5,7 +6,7 @@ const links = [
   { label: 'Main Act', path: 'features' },
   { label: 'Art of the Act', path: 'gallery' },
   { label: 'Box Office', path: 'download' },
-  { label: 'Playbill', path: 'docs' },
+  { label: 'Fourth Wall', path: 'fourth-wall' },
   { label: 'Behind the Curtain', path: 'about' },
   { label: 'The Green Room', path: 'contact' }
 ]
@@ -15,7 +16,6 @@ export default function Navbar({ activePage }) {
     <nav className="navbar" aria-label="Main navigation">
       {links.map((link, index) => (
         <React.Fragment key={link.path}>
-
           {index > 0 && (
             <span className="nav-star" aria-hidden="true">
               ✦
@@ -33,7 +33,6 @@ export default function Navbar({ activePage }) {
           >
             {link.label}
           </a>
-
         </React.Fragment>
       ))}
     </nav>

@@ -1,3 +1,4 @@
+
 import NotFound from './pages/NotFound/NotFound.jsx'
 import DressRehearsal from './pages/DressRehearsal/DressRehearsal.jsx'
 import Playbill from './pages/Playbill/Playbill.jsx'
@@ -6,6 +7,7 @@ import ArtOfTheAct from './pages/ArtOfTheAct/Gallery.jsx'
 import GreenRoom from './pages/GreenRoom.jsx'
 import About from './pages/About/About.jsx'
 import Download from './pages/Download.jsx'
+import FourthWall from './pages/FourthWall/FourthWall.jsx'
 import React, { useState, useEffect } from 'react'
 import Navbar from './components/Navbar.jsx'
 import Marquee from './components/Marquee.jsx'
@@ -15,6 +17,7 @@ import './App.css'
 
 const pages = {
   'dress-rehearsal': 'Dress Rehearsal',
+  'fourth-wall': 'Fourth Wall',
   contact: 'The Green Room',
   home: 'Home',
   features: 'Features',
@@ -55,7 +58,8 @@ export default function App() {
       docs: 'Playbill | Understudy',
       about: 'Behind the Curtain | Understudy',
       contact: 'The Green Room | Understudy',
-      'dress-rehearsal': 'Nothing to See Here…'
+      'dress-rehearsal': 'Nothing to See Here…',
+      'fourth-wall': 'Fourth Wall — Art Has Depth | Understudy'
     }
 
     document.title = titles[activePage] || titles.home
@@ -78,18 +82,18 @@ export default function App() {
 
   return (
     <div
-      className="stage"
+      className={`stage ${activePage === 'fourth-wall' ? 'fourth-wall-stage' : ''}`}
       style={{ backgroundImage: `url(${background})` }}
       onPointerMove={moveSpotlight}
     >
       <div className="spotlight" aria-hidden="true" />
 
-    
-
       {activePage === 'not-found' ? (
         <NotFound />
       ) : activePage === 'dress-rehearsal' ? (
         <DressRehearsal />
+      ) : activePage === 'fourth-wall' ? (
+        <FourthWall />
       ) : activePage === 'docs' ? (
         <Playbill />
       ) : activePage === 'features' ? (
@@ -102,34 +106,32 @@ export default function App() {
         <About />
       ) : activePage === 'home' ? (
         <main className="stage-content">
-
-          <a className="dr-door" href="#dress-rehearsal" aria-label="Sneak backstage to Dress Rehearsal">
+          <a
+            className="dr-door"
+            href="#dress-rehearsal"
+            aria-label="Sneak backstage to Dress Rehearsal"
+          >
             <img
-            className="logo"
-            src={logo}
-            alt="Crowned letter U"
-          />
+              className="logo"
+              src={logo}
+              alt="Crowned letter U"
+            />
           </a>
 
           <h1>Understudy</h1>
 
           <Marquee text="Technically Art." />
-
         </main>
       ) : activePage === 'download' ? (
-  <Download />
-) : (
-  <main className="stage-content inner-page">
-
+        <Download />
+      ) : (
+        <main className="stage-content inner-page">
           <h1>{pages[activePage]}</h1>
-
           <p>Coming soon.</p>
-
         </main>
       )}
 
       <Navbar activePage={activePage} />
-      
     </div>
   )
 }
