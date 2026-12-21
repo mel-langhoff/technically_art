@@ -1,3 +1,4 @@
+import NotFound from './pages/NotFound/NotFound.jsx'
 import DressRehearsal from './pages/DressRehearsal/DressRehearsal.jsx'
 import Playbill from './pages/Playbill/Playbill.jsx'
 import MainAct from './pages/MainAct/MainAct.jsx'
@@ -24,9 +25,9 @@ const pages = {
 }
 
 function getCurrentPage() {
-  const page = window.location.hash.slice(1)
+  const page = window.location.hash.slice(1) || 'home'
 
-  return Object.hasOwn(pages, page) ? page : 'home'
+  return Object.hasOwn(pages, page) ? page : 'not-found'
 }
 
 export default function App() {
@@ -43,6 +44,22 @@ export default function App() {
       window.removeEventListener('hashchange', handleNavigation)
     }
   }, [])
+
+  useEffect(() => {
+    const titles = {
+      'not-found': 'Technically Lost | Understudy',
+      home: 'Understudy — Technically Art.',
+      features: 'Main Act | Understudy',
+      gallery: 'Art of the Act | Understudy',
+      download: 'Box Office | Understudy',
+      docs: 'Playbill | Understudy',
+      about: 'Behind the Curtain | Understudy',
+      contact: 'The Green Room | Understudy',
+      'dress-rehearsal': 'Nothing to See Here…'
+    }
+
+    document.title = titles[activePage] || titles.home
+  }, [activePage])
 
   function moveSpotlight(event) {
     const stage = event.currentTarget
@@ -69,7 +86,9 @@ export default function App() {
 
     
 
-      {activePage === 'dress-rehearsal' ? (
+      {activePage === 'not-found' ? (
+        <NotFound />
+      ) : activePage === 'dress-rehearsal' ? (
         <DressRehearsal />
       ) : activePage === 'docs' ? (
         <Playbill />
