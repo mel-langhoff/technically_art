@@ -82,10 +82,21 @@ export default function FourthWall() {
           Art has depth.
         </p>
 
+        <p>
+            <a
+          className="fw-enter"
+          href="https://fourthwall.understudyitstechnically.art/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Break the Fourth Wall
+          <span aria-hidden="true">↗</span>
+        </a>
+        </p>
+
         <p className="fw-description">
           Design beyond a single surface. Arrange engravings
-          across transparent panes, explore perspective and
-          illumination, and transform flat artwork into
+          across transparent panes and transform flat artwork into
           dimensional compositions.
         </p>
       </header>
@@ -106,15 +117,7 @@ export default function FourthWall() {
       </figure>
 
       <div className="fw-actions">
-        <a
-          className="fw-enter"
-          href="https://fourthwall.understudyitstechnically.art/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Break the Fourth Wall
-          <span aria-hidden="true">↗</span>
-        </a>
+        
 
         <p className="fw-caption">
           Free interactive browser demo.
