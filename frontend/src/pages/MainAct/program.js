@@ -24,15 +24,6 @@ export const program = [
   ],
 
   [
-    'Fourth Wall',
-    'Art has depth.',
-    'Explore multilayer engravings through perspective, depth and illumination. Take the interactive browser demo for a spin.',
-
-    ['Layered artwork', 'Experience the illusion of depth through individual transparent layers.'],
-    ['Interactive visualization', 'Rotate your artwork, adjust lighting and explore exploded views.']
-  ],
-
-  [
     'Print studio',
     'Print those babies out.',
     'From pixels to paper. From paper to whatever you’re making.',
@@ -49,5 +40,13 @@ export const program = [
     ['Rehearsal', 'Personalized model training and dataset preparation.'],
     ['The Dean', 'Stencil quality analysis and creative review.'],
     ['Privacy', 'Local processing. No cloud image generation. Free means free, baby.']
+  ],
+
+  [
+    "What's the Catch?",
+    '"Nothing is free."',
+    "Subscriptions, ads, collecting data, creating accounts... don't you do that?",
+
+    ['Nope, not here.', 'I hate ads, subscriptions for basic things, companies and people who collect my data, and having to make an account to sneeze.']
   ]
 ]
