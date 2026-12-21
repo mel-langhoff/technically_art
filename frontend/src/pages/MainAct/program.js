@@ -2,17 +2,17 @@ export const program = [
   [
     'Opening number',
     'Technically art.',
-    'Understudy is a free, offline creative studio for hand engraving and pyrography. No subscriptions, obnoxious ads or API keys. Your photographs. Your computer. Your business.'
+    'Understudy turns photos into stencils on your Windows computer. Free, offline, and built for whatever you make by hand.'
   ],
 
   [
     'The Studio',
     'Your art. Your rules.',
-    'Turn photographs into black-and-white stencils. Understudy makes the first pass. You decide which lines are worth engraving.',
+    'Turn photographs into black-and-white stencils. Understudy makes the first pass. You decide which lines to keep.',
 
     ['Stencil generation', 'Generate individual stencils or process entire folders of photographs.'],
-    ['Stencil editing', 'Explore image adjustments, linework, shadows, textures and composition.'],
-    ['Background removal', 'Keep what matters. Get rid of what doesn’t.']
+    ['Stencil editing', 'I’m testing ways to adjust the lines and shadows.'],
+    ['Background removal', 'An early tool for separating the subject from the background.']
   ],
 
   [
